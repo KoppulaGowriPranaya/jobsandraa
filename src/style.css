@@ -288,17 +288,9 @@ header {
   border-radius: 999px;
 }
 
-.nav-login-btn:hover:not(:disabled) {
+.nav-login-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
-}
-
-.nav-login-btn:disabled,
-header .nav-register-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  pointer-events: none;
-  box-shadow: none;
 }
 
 .headright .nav-register-btn,
@@ -482,6 +474,12 @@ header .signout-btn:hover {
   grid-template-columns: minmax(0, 1fr);
   max-width: none;
   padding: 28px 3.2vw 52px;
+}
+
+.layout.public:has(.authwrap) {
+  align-items: center;
+  padding-top: 28px;
+  padding-bottom: 36px;
 }
 
 .layout.public .app-aside:not(.shown) {
@@ -1716,8 +1714,9 @@ textarea {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 24px;
   align-items: stretch;
+  width: 100%;
   max-width: 1120px;
-  margin: 18px auto 12px;
+  margin: 0 auto;
 }
 
 .authstory.dark {
@@ -1777,7 +1776,7 @@ textarea {
   margin-bottom: 1px;
 }
 
-.auth-highlight-item span {
+.auth-highlight-item > div span {
   display: block;
   color: #cbd5e1;
   font-size: 12px;
@@ -1787,8 +1786,9 @@ textarea {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -4664,6 +4664,19 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .authwrap {
+    margin-top: 8px;
+    gap: 16px;
+  }
+
+  .authform {
+    order: 1;
+  }
+
+  .authstory.dark {
+    order: 2;
+  }
+
   .about-mission-card {
     padding: 26px 22px;
     gap: 20px;
@@ -5111,13 +5124,21 @@ textarea {
     padding: 20px 16px;
   }
 
+  .layout.public:has(.authwrap) {
+    align-items: start;
+  }
+
+  .auth-highlights {
+    display: none;
+  }
+
   .auth-form-head {
     margin-bottom: 16px;
   }
 
   .panel,
   .jobcard,
-  .showcase-band,
+  .showcase-band:not(.companies-spotlight),
   .company-card,
   .partner-promo-card,
   .job-companion-card,
@@ -5125,6 +5146,38 @@ textarea {
   .billing-plan,
   .jobs-sidebar {
     padding: 16px;
+  }
+
+  .showcase-band.companies-spotlight {
+    padding: 0;
+  }
+
+  .showcase-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .showcase-header > div:first-child {
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .showcase-header .teal-badge,
+  .showcase-header .violet-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .showcase-header h2 {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .showcase-header:has(.teal-badge, .violet-badge) .showcase-all-btn {
+    margin-left: 48px;
+    align-self: flex-start;
   }
 
   .job-footer {

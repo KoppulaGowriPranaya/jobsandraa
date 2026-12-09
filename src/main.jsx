@@ -1240,8 +1240,8 @@ function PublicHome() {
       <section className="positions-section">
         <div className="showcase-header" style={{ marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="teal-badge soft">
-              <Icons.Briefcase size={19} />
+            <span className="teal-badge">
+              <Icons.Briefcase size={20} />
             </span>
             <div>
               <h2>Latest open positions</h2>
@@ -4039,18 +4039,10 @@ function App() {
               </>
             ) : (
               <>
-                <button
-                  className="nav-login-btn"
-                  disabled={page === 'login' || page === 'register'}
-                  onClick={() => go('login')}
-                >
+                <button className="nav-login-btn" onClick={() => go('login')}>
                   Login
                 </button>
-                <button
-                  className="dark-cta nav-register-btn"
-                  disabled={page === 'login' || page === 'register'}
-                  onClick={() => go('register')}
-                >
+                <button className="dark-cta nav-register-btn" onClick={() => go('register')}>
                   Register <Icons.ArrowRight size={14} />
                 </button>
               </>
