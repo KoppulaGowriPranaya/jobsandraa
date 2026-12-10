@@ -4114,6 +4114,7 @@ function App() {
   const [menu, M] = useState(false);
   const [mobileSearch, setMobileSearch] = useState(false);
   const [navQuery, setNavQuery] = useState('');
+  const [openNavMenu, setOpenNavMenu] = useState('');
   const [footerOpen, setFooterOpen] = useState('');
   const [browseFilter, setBrowseFilter] = useState({ q: '', loc: '', mode: '', type: '' });
   const candProfile = useData(user?.role === 'candidate' ? '/candidate/profile' : null);
@@ -4246,11 +4247,20 @@ function App() {
                 .filter(([p]) => p !== 'home')
                 .map(([p, n]) =>
                   p === 'jobs' ? (
-                    <div className="nav-dd-wrap" key={p}>
+                    <div
+                      className={`nav-dd-wrap ${openNavMenu === p ? 'open' : ''}`}
+                      key={p}
+                      onMouseEnter={() => setOpenNavMenu(p)}
+                      onMouseLeave={() => setOpenNavMenu('')}
+                      onFocus={() => setOpenNavMenu(p)}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) setOpenNavMenu('');
+                      }}
+                    >
                       <button className={page === p ? 'active' : ''} onClick={() => go(p)}>
                         {n}
                       </button>
-                      <div className="nav-mega-menu" role="menu" aria-label="Jobs menu">
+                      <div className="nav-mega-menu" role="menu" aria-label="Jobs menu" onClick={() => setOpenNavMenu('')}>
                         <div>
                           <h5>Popular categories</h5>
                           {['Software & IT', 'Data Science', 'Marketing', 'Engineering', 'Sales'].map((term) => (
@@ -4305,11 +4315,20 @@ function App() {
                       </div>
                     </div>
                   ) : p === 'companies-directory' ? (
-                    <div className="nav-dd-wrap" key={p}>
+                    <div
+                      className={`nav-dd-wrap ${openNavMenu === p ? 'open' : ''}`}
+                      key={p}
+                      onMouseEnter={() => setOpenNavMenu(p)}
+                      onMouseLeave={() => setOpenNavMenu('')}
+                      onFocus={() => setOpenNavMenu(p)}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) setOpenNavMenu('');
+                      }}
+                    >
                       <button className={page === p ? 'active' : ''} onClick={() => go(p)}>
                         {n}
                       </button>
-                      <div className="nav-mega-menu two-col" role="menu" aria-label="Companies menu">
+                      <div className="nav-mega-menu two-col" role="menu" aria-label="Companies menu" onClick={() => setOpenNavMenu('')}>
                         <div>
                           <h5>Explore companies</h5>
                           <button type="button" onClick={() => go('companies-directory')}>
