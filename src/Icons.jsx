@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+﻿import React, { useId } from 'react';
 
 const base = {
   width: 18,
@@ -25,12 +25,6 @@ export const Icon = ({ children, size = 18, className = '', filled = false }) =>
 );
 
 export const Icons = {
-  Home: (p) => (
-    <Icon {...p}>
-      <path d="M3 10.5 12 3l9 7.5" />
-      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
-    </Icon>
-  ),
   Briefcase: (p) => (
     <Icon {...p}>
       <rect x="2" y="7" width="20" height="14" rx="2" />
