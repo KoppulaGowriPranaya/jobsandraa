@@ -121,7 +121,6 @@ const navIcons = {
   notifications: Icons.Bell,
   support: Icons.LifeBuoy,
   settings: Icons.Settings,
-  about: Icons.Info,
   contact: Icons.Mail,
   complaint: Icons.Alert,
 };
@@ -164,10 +163,10 @@ function Empty({ children = 'Nothing to show yet.' }) {
   return <div className="empty">{children}</div>;
 }
 
-function Page({ title, sub, right, children }) {
+function Page({ title, sub, right, headClass = '', children }) {
   return (
     <>
-      <div className="pagehead">
+      <div className={`pagehead ${headClass}`.trim()}>
         <div>
           <h1>{title}</h1>
           {sub && <p>{sub}</p>}
@@ -327,76 +326,76 @@ function Auth({ initialMode = 'login' }) {
   }
 
   const isEmployerSignup = mode === 'register' && v.role === 'company_admin';
+  const benefits =
+    mode === 'login'
+      ? [
+          'One-click apply to KYC-verified companies',
+          'Get discovered directly by hiring recruiters',
+          'Track shortlisting, interviews & offers live',
+          'Receive tailored role match recommendations',
+        ]
+      : isEmployerSignup
+        ? [
+            'Verify your company KYC quickly with admin review',
+            'Publish openings with up to 30 custom questions',
+            'Invite skill-matched candidates & collaborate with HR',
+          ]
+        : [
+            'Build your profile and let recruiters find you',
+            'Get job postings & invites delivered to your inbox',
+            'Find verified jobs and grow your career',
+          ];
 
   return (
-    <div className="authwrap">
-      <div className="authstory dark">
+    <div className="authwrap naukri-auth">
+      <aside className="authstory naukri-auth-side">
+        <div className="naukri-auth-badge">
+          <BrandLogo size={42} />
+        </div>
         <div>
-          <span className="gd-eyebrow" style={{ marginBottom: 14 }}>
-            {mode === 'login' ? 'PASSWORDLESS VERIFIED ACCESS' : 'CANDIDATE & EMPLOYER PORTAL'}
-          </span>
-          <h1>
-            {mode === 'login' ? (
-              <>
-                Sign in cleanly.
-                <br />
-                Move with <span className="hero-accent">clarity.</span>
-              </>
-            ) : (
-              <>
-                Join Jobsandraa.
-                <br />
-                Find work or <span className="hero-accent">verified talent.</span>
-              </>
-            )}
-          </h1>
-          <p>
+          <h2>{mode === 'login' ? 'New to Jobsandraa?' : 'On registering, you can'}</h2>
+          <p className="muted" style={{ marginBottom: 18 }}>
             {mode === 'login'
-              ? 'Access your matched opportunities, saved applications, or recruiter hiring desk in seconds using a secure one-time email code.'
-              : 'Create your candidate studio or register your company for manual KYC verification—everything starts with fast OTP verification.'}
+              ? 'Create a free account to apply for verified jobs and get noticed by top employers.'
+              : isEmployerSignup
+                ? 'Set up your verified company hiring desk in minutes.'
+                : 'Your structured career studio on Jobsandraa starts here.'}
           </p>
+          <ul className="naukri-check-list">
+            {benefits.map((item) => (
+              <li key={item}>
+                <span className="naukri-check-ic">
+                  <Icons.Check size={13} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="auth-highlights">
-          <div className="auth-highlight-item">
-            <span className="auth-hl-ic cyan">
-              <Icons.ShieldCheck size={16} />
-            </span>
-            <div>
-              <strong>KYC-Verified Companies</strong>
-              <span>Every employer passes manual screening before posting</span>
-            </div>
-          </div>
-          <div className="auth-highlight-item">
-            <span className="auth-hl-ic indigo">
-              <Icons.Sparkles size={16} />
-            </span>
-            <div>
-              <strong>Skill-First Matching</strong>
-              <span>Compare role fit and receive direct recruiter invites</span>
-            </div>
-          </div>
-          <div className="auth-highlight-item">
-            <span className="auth-hl-ic emerald">
-              <Icons.CheckCircle size={16} />
-            </span>
-            <div>
-              <strong>One-Time Email Passcode</strong>
-              <span>Secure authentication with zero passwords to remember</span>
-            </div>
-          </div>
+        <div className="naukri-auth-side-foot">
+          <button
+            type="button"
+            className="nav-login-btn full"
+            onClick={() => {
+              S(false);
+              go(mode === 'login' ? 'register' : 'login');
+            }}
+          >
+            {mode === 'login' ? 'Register for free' : 'Already registered? Login here'}
+          </button>
         </div>
-      </div>
+      </aside>
 
-      <form className="panel authform" onSubmit={submit}>
+      <form className="panel authform naukri-auth-card" onSubmit={submit}>
         <div className="auth-form-head">
-          <span className={isEmployerSignup ? 'violet-badge' : 'teal-badge'}>
-            {mode === 'login' ? <Icons.Lock size={20} /> : isEmployerSignup ? <Icons.Building size={20} /> : <Icons.User size={20} />}
-          </span>
           <div>
-            <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
+            <h2>{mode === 'login' ? 'Login' : 'Create your Jobsandraa profile'}</h2>
             <p className="muted">
-              {mode === 'login' ? 'Enter your email for a one-time verification code.' : 'Select your account type and verify by email.'}
+              {mode === 'login'
+                ? 'Search & apply to jobs from KYC-verified companies using your email OTP.'
+                : isEmployerSignup
+                  ? 'Register your hiring company and get verified.'
+                  : "Search & apply to jobs from India's verified employers."}
             </p>
           </div>
         </div>
@@ -411,9 +410,9 @@ function Auth({ initialMode = 'login' }) {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                   <Icons.User size={15} />
-                  <strong>Candidate</strong>
+                  <strong>I&apos;m a Candidate</strong>
                 </div>
-                <span>Find jobs & apply</span>
+                <span>Looking for a job</span>
               </button>
               <button
                 type="button"
@@ -422,13 +421,15 @@ function Auth({ initialMode = 'login' }) {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                   <Icons.Building size={15} />
-                  <strong>Company / Employer</strong>
+                  <strong>I&apos;m an Employer</strong>
                 </div>
-                <span>Post jobs & hire talent</span>
+                <span>Hiring talent for my company</span>
               </button>
             </div>
-            <Field name="name" required value={v.name} onChange={(x) => V({ ...v, name: x })} />
-            {v.role === 'company_admin' && <Field name="company_name" required value={v.company_name} onChange={(x) => V({ ...v, company_name: x })} />}
+            <Field name="name" placeholder="What is your name?" required value={v.name} onChange={(x) => V({ ...v, name: x })} />
+            {v.role === 'company_admin' && (
+              <Field name="company_name" placeholder="Registered company name" required value={v.company_name} onChange={(x) => V({ ...v, company_name: x })} />
+            )}
           </>
         )}
 
@@ -437,24 +438,27 @@ function Auth({ initialMode = 'login' }) {
           type="email"
           required
           value={v.email}
-          placeholder="you@example.com"
+          placeholder="Tell us your Email ID"
           onChange={(x) => {
             V({ ...v, email: x });
             S(false);
           }}
         />
-        {sent && <Field name="code" required value={v.code} placeholder="Enter verification code" onChange={(x) => V({ ...v, code: x })} />}
+        {sent && <Field name="code" required value={v.code} placeholder="Enter verification OTP code" onChange={(x) => V({ ...v, code: x })} />}
 
-        {mode === 'login' && !sent && (
+        {!sent && (
           <div className="auth-otp-note">
-            <Icons.Mail size={15} />
-            <span>Works for both Candidates &amp; Verified Hiring Teams — we’ll send a one-time verification code to your inbox.</span>
+            <Icons.ShieldCheck size={15} />
+            <span>
+              {mode === 'login'
+                ? 'Passwordless access for Candidates & Hiring Teams — we will send a one-time code to your email.'
+                : 'By continuing, you will verify your email via a quick one-time passcode.'}
+            </span>
           </div>
         )}
 
-        <button className="dark-cta auth-submit-btn" disabled={busy}>
-          {busy ? 'Please wait…' : sent ? 'Verify & continue' : 'Send email OTP'}
-          {!busy && <Icons.ArrowRight size={15} />}
+        <button className="primary auth-submit-btn" disabled={busy}>
+          {busy ? 'Please wait…' : sent ? 'Verify & continue' : mode === 'login' ? 'Send login OTP' : 'Register now'}
         </button>
 
         {sent && (
@@ -473,7 +477,7 @@ function Auth({ initialMode = 'login' }) {
               go(mode === 'login' ? 'register' : 'login');
             }}
           >
-            {mode === 'login' ? 'Create free account' : 'Sign in instead'} <Icons.ChevronRight size={14} />
+            {mode === 'login' ? 'Register for free' : 'Login here'} <Icons.ChevronRight size={14} />
           </button>
         </div>
       </form>
@@ -481,7 +485,7 @@ function Auth({ initialMode = 'login' }) {
   );
 }
 
-function JobCard({ j, saved = [], refresh, publicMode = false, expanded = false, solo = false }) {
+function JobCard({ j, saved = [], refresh, publicMode = false, expanded = false, solo = false, compact = false }) {
   const { user, go, toast } = useContext(C);
   const [open, O] = useState(expanded);
   const [resume, R] = useState('');
@@ -497,6 +501,58 @@ function JobCard({ j, saved = [], refresh, publicMode = false, expanded = false,
   const docs = useData(open && user?.role === 'candidate' ? '/documents' : null);
   const isSaved = saved.includes(j.id);
   const skills = arr(j.skills);
+
+  if (compact) {
+    return (
+      <article
+        className="jobcard naukri-compact-card"
+        onClick={() => go('job/' + j.id)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            go('job/' + j.id);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+      >
+        <div className="naukri-compact-top">
+          <div className={`companyicon ${iconColor(j.company)}`}>{(j.company || 'J')[0].toUpperCase()}</div>
+          <div className="naukri-compact-badges" onClick={(e) => e.stopPropagation()}>
+            {j.match_score !== undefined ? (
+              <span className="match">{j.match_score}% match</span>
+            ) : (
+              <span className="naukri-new-tag">New</span>
+            )}
+            {user?.role === 'candidate' && (
+              <Action
+                kind={'icon-btn ' + (isSaved ? 'saved' : '')}
+                run={async () => {
+                  await api('/candidate/saved/' + j.id, 'POST');
+                  refresh?.();
+                  toast('Saved jobs updated');
+                }}
+              >
+                <Icons.Bookmark size={15} filled={isSaved} />
+              </Action>
+            )}
+          </div>
+        </div>
+        <h3 className="naukri-compact-title">{j.title}</h3>
+        <p className="naukri-compact-comp">
+          {j.company} <span className="naukri-star">★ KYC Verified</span>
+        </p>
+        <div className="naukri-compact-loc">
+          <Icons.MapPin size={13} />
+          <span>{j.location || j.work_arrangement || 'India'}</span>
+        </div>
+        <div className="naukri-compact-foot">
+          <span className="naukri-new-pill">{j.work_arrangement || j.employment_type || 'Active'}</span>
+          <span className="naukri-compact-go">View details ›</span>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className={`jobcard ${publicMode ? 'public-jobcard' : ''} ${open ? 'is-open' : ''} ${solo ? 'jobcard-solo' : ''}`}>
@@ -714,27 +770,310 @@ function ApplicationQuestions({ questions, answers, setAnswers }) {
 }
 
 function SharedJob({ id }) {
-  const { user } = useContext(C);
+  const { user, go, toast, setBrowseFilter } = useContext(C);
+  const [tab, setTab] = useState('details');
+  const [showApply, setShowApply] = useState(false);
+  const [resume, setResume] = useState('');
+  const [cover, setCover] = useState('');
+  const [answers, setAnswers] = useState({});
+  const [consent, setConsent] = useState(false);
   const s = useData('/jobs/' + encodeURIComponent(id));
   const activity = useData(user?.role === 'candidate' ? '/candidate/home' : null);
+  const docs = useData(user?.role === 'candidate' ? '/documents' : null);
+
+  useEffect(() => {
+    setAnswers({});
+    setConsent(false);
+    setShowApply(false);
+    setTab('details');
+  }, [id]);
+
   return (
-    <Page title="Job opportunity" sub="Review the role requirements and submit your application.">
-      <Loading state={s}>
-        {(j) => (
-          <JobCard
-            key={j.id}
-            j={j}
-            expanded
-            solo
-            saved={activity.data?.saved || []}
-            refresh={() => {
-              s.reload();
-              activity.reload();
-            }}
-          />
-        )}
-      </Loading>
-    </Page>
+    <Loading state={s}>
+      {(j) => {
+        const savedList = activity.data?.saved || [];
+        const isSaved = savedList.includes(j.id);
+        const skills = arr(j.skills);
+
+        return (
+          <div className="naukri-detail-wrap">
+            <div className="naukri-detail-topbar">
+              <button
+                type="button"
+                className="link"
+                style={{ padding: '4px 0', color: 'var(--ink-strong)' }}
+                onClick={() => go('jobs')}
+              >
+                ← Back to jobs
+              </button>
+              <div className="actions" style={{ margin: 0 }}>
+                {user?.role === 'candidate' && (
+                  <Action
+                    kind={'icon-btn ' + (isSaved ? 'saved' : '')}
+                    run={async () => {
+                      await api('/candidate/saved/' + j.id, 'POST');
+                      activity.reload();
+                      toast('Saved jobs updated');
+                    }}
+                  >
+                    <Icons.Bookmark size={16} filled={isSaved} />
+                  </Action>
+                )}
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Share job link"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard?.writeText(jobLink(j.id));
+                      toast('Job link copied');
+                    } catch {
+                      toast('Copy link from address bar');
+                    }
+                  }}
+                >
+                  <Icons.Copy size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div className="panel naukri-detail-hero">
+              <div className="naukri-detail-head">
+                <div className={`companyicon ${iconColor(j.company)}`} style={{ width: 54, height: 54, fontSize: 22 }}>
+                  {(j.company || 'J')[0].toUpperCase()}
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <h1 style={{ fontSize: 21, margin: '0 0 4px' }}>{j.title}</h1>
+                  <button
+                    type="button"
+                    className="naukri-detail-complink"
+                    onClick={() => {
+                      setBrowseFilter({ q: j.company, loc: '', mode: '', type: '' });
+                      go('jobs');
+                    }}
+                  >
+                    {j.company} <Icons.ChevronRight size={14} />
+                  </button>
+                  <span className="naukri-comp-rating" style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 8 }}>
+                    <span className="star">★</span> KYC Verified
+                  </span>
+                </div>
+              </div>
+
+              <div className="naukri-detail-meta">
+                {j.experience_min !== undefined && (
+                  <span>
+                    <Icons.Briefcase size={14} /> {j.experience_min}–{j.experience_max} Years
+                  </span>
+                )}
+                {j.salary_max > 0 && (
+                  <span>
+                    <Icons.CreditCard size={14} /> {formatSalary(j.salary_min, j.salary_max)} / {label(j.salary_unit)}
+                  </span>
+                )}
+                {j.location && (
+                  <span>
+                    <Icons.MapPin size={14} /> {j.location}
+                  </span>
+                )}
+                {j.work_arrangement && (
+                  <span>
+                    <Icons.Globe size={14} /> {j.work_arrangement} · {j.employment_type}
+                  </span>
+                )}
+              </div>
+
+              <div className="naukri-tabs" style={{ marginTop: 14 }}>
+                <button type="button" className={'naukri-tab ' + (tab === 'details' ? 'active' : '')} onClick={() => setTab('details')}>
+                  Job details
+                </button>
+                <button type="button" className={'naukri-tab ' + (tab === 'company' ? 'active' : '')} onClick={() => setTab('company')}>
+                  About company
+                </button>
+              </div>
+            </div>
+
+            {tab === 'details' ? (
+              <>
+                <div className="panel naukri-detail-matchbox">
+                  <h3 style={{ margin: '0 0 8px', fontSize: 15 }}>Job highlights &amp; match fit</h3>
+                  <p className="muted" style={{ margin: '0 0 12px', fontSize: 13 }}>
+                    {j.category || j.sector || 'General'} opportunity · {j.work_arrangement || 'On-site'} ({j.employment_type || 'Full-time'})
+                  </p>
+                  <div className="naukri-match-checks">
+                    <span>
+                      <Icons.CheckCircle size={15} /> {j.location || 'Verified location'}
+                    </span>
+                    <span>
+                      <Icons.CheckCircle size={15} /> {j.experience_min !== undefined ? `${j.experience_min}–${j.experience_max} yrs experience` : 'Open experience'}
+                    </span>
+                    <span>
+                      <Icons.CheckCircle size={15} /> {skills.length ? `${skills.slice(0, 3).join(', ')}` : 'Skill-based screening'}
+                    </span>
+                    <span>
+                      <Icons.CheckCircle size={15} /> KYC-Verified Employer
+                    </span>
+                  </div>
+                </div>
+
+                <div className="panel naukri-detail-body">
+                  {skills.length > 0 && (
+                    <div style={{ marginBottom: 18 }}>
+                      <small className="naukri-field-kicker">Key skills</small>
+                      <div className="skills" style={{ margin: '6px 0 0' }}>
+                        {skills.map((x, idx) => (
+                          <span key={idx}>{x}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <h3 style={{ margin: '0 0 8px', fontSize: 16 }}>Job description</h3>
+                  <p className="description" style={{ marginBottom: 18 }}>
+                    {j.description}
+                  </p>
+
+                  <div className="naukri-detail-specs">
+                    <div>
+                      <small>Category</small>
+                      <strong>{j.category || 'General'}</strong>
+                    </div>
+                    <div>
+                      <small>Employment type</small>
+                      <strong>{j.employment_type || 'Full-time'}</strong>
+                    </div>
+                    <div>
+                      <small>Work mode</small>
+                      <strong>{j.work_arrangement || 'On-site'}</strong>
+                    </div>
+                    <div>
+                      <small>Company</small>
+                      <strong>{j.company}</strong>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="panel naukri-detail-body">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+                  <div className={`companyicon ${iconColor(j.company)}`} style={{ width: 48, height: 48, fontSize: 20 }}>
+                    {(j.company || 'J')[0].toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 style={{ margin: 0 }}>{j.company}</h3>
+                    <span className="naukri-comp-rating">
+                      <span className="star">★</span> KYC Verified Employer on Jobsandraa
+                    </span>
+                  </div>
+                </div>
+                <p className="muted" style={{ marginBottom: 14 }}>
+                  {j.company} passes manual verification before publishing active openings on Jobsandraa.
+                </p>
+                <button
+                  type="button"
+                  className="naukri-outline-btn"
+                  onClick={() => {
+                    setBrowseFilter({ q: j.company, loc: '', mode: '', type: '' });
+                    go('jobs');
+                  }}
+                >
+                  View all openings at {j.company}
+                </button>
+              </div>
+            )}
+
+            {showApply && user?.role === 'candidate' && j.available !== false && (
+              <div id="naukri-apply-box" className="panel applybox" style={{ background: '#ffffff' }}>
+                <Loading state={docs}>
+                  {(d) => (
+                    <>
+                      <div className="line" style={{ marginBottom: 10 }}>
+                        <strong>Submit your application</strong>
+                        <div className="actions" style={{ margin: 0 }}>
+                          <button className="link" onClick={() => go('profile')}>
+                            Manage resumes
+                          </button>
+                          <button className="link" onClick={() => go('billing')}>
+                            Check credits
+                          </button>
+                        </div>
+                      </div>
+                      <label className="field">
+                        <span>Select your uploaded resume</span>
+                        <select aria-label="Select resume" value={resume} onChange={(e) => setResume(e.target.value)}>
+                          <option value="">Choose resume</option>
+                          {d
+                            .filter((x) => x.kind === 'resume')
+                            .map((x) => (
+                              <option key={x.id} value={x.id}>
+                                {x.filename}
+                              </option>
+                            ))}
+                        </select>
+                      </label>
+                      <Field name="cover_letter" type="textarea" value={cover} onChange={setCover} placeholder="Optional note to the hiring team…" />
+                      <ApplicationQuestions questions={arr(j.application_form)} answers={answers} setAnswers={setAnswers} />
+                      <label className="share-consent">
+                        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> I agree to share my professional profile, email, phone,
+                        selected resume, opted-in profile media and form answers with this company&apos;s recruitment team. Private personal and diversity details are excluded.
+                      </label>
+                      <Action
+                        kind="primary"
+                        run={async () => {
+                          if (!resume) throw Error('Upload or select a resume first');
+                          if (!consent) throw Error('Confirm the profile sharing agreement');
+                          await api('/candidate/apply/' + j.id, 'POST', {
+                            resume_id: resume,
+                            cover_letter: cover,
+                            form_version: j.form_version || '',
+                            form_answers: answers,
+                          });
+                          toast('Application submitted');
+                          s.reload();
+                          activity.reload();
+                          setShowApply(false);
+                        }}
+                      >
+                        <Icons.Send size={15} /> Submit application
+                      </Action>
+                    </>
+                  )}
+                </Loading>
+              </div>
+            )}
+
+            <div className="naukri-detail-cta-bar">
+              <button type="button" className="naukri-outline-btn" onClick={() => go('jobs')}>
+                Similar jobs
+              </button>
+              {!user ? (
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={() => {
+                    sessionStorage.setItem('jobsandraa-return-job', 'job/' + j.id);
+                    go('login');
+                  }}
+                >
+                  Sign in to apply
+                </button>
+              ) : user.role === 'candidate' && j.available !== false ? (
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={() => {
+                    setShowApply(true);
+                    setTimeout(() => document.getElementById('naukri-apply-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+                  }}
+                >
+                  Apply
+                </button>
+              ) : null}
+            </div>
+          </div>
+        );
+      }}
+    </Loading>
   );
 }
 
@@ -752,8 +1091,9 @@ function CandidateJobs({ home = false, savedOnly = false }) {
 
   return (
     <Page
+      headClass={home ? 'cand-home-head' : ''}
       title={home ? `Welcome back, ${user.name.split(' ')[0]}` : savedOnly ? 'Saved jobs' : 'Recommended jobs'}
-      sub={home ? 'Your career activity and matched opportunities in one workspace.' : 'Discover roles tailored to your skills and preferences.'}
+      sub={home ? 'Your personalized career feed, saved roles, and live match scores.' : 'Discover roles tailored to your skills and preferences.'}
     >
       <Loading state={state}>
         {(d) => {
@@ -765,99 +1105,280 @@ function CandidateJobs({ home = false, savedOnly = false }) {
               (!loc || j.location?.toLowerCase().includes(loc.toLowerCase())) &&
               (!q || [j.title, j.company, ...arr(j.skills)].join(' ').toLowerCase().includes(q.toLowerCase()))
           );
-          return (
-            <>
-              {home ? (
-                <>
-                  <Stats
-                    items={{
-                      'jobs applied': d.applied,
-                      'profile views': d.views,
-                      'profile reactions': d.reactions,
-                      'pending invitations': d.invitations,
-                    }}
-                  />
-                  <section className="workspace-banner">
-                    <div className="ws-banner-copy">
-                      <span className="gd-eyebrow" style={{ marginBottom: 10 }}>
-                        CANDIDATE WORKSPACE
-                      </span>
-                      <h2>Stand out to top recruiters</h2>
-                      <p>Keep your resume, key skills, and career preferences fresh for higher match scores and direct recruiter invitations.</p>
-                      <div className="gd-cta-row">
-                        <button className="gd-white-cta" onClick={() => go('profile')}>
-                          Update profile <Icons.ArrowRight size={15} />
+          const companies = groupCompanies(d.jobs);
+
+          if (home) {
+            return (
+              <div className="naukri-dash-layout">
+                <div className="naukri-dash-main">
+                  <div className="mob-home-top">
+                    <form
+                      className="mob-search-pill"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                      }}
+                    >
+                      <Icons.Search size={17} />
+                      <input
+                        aria-label="Search recommended jobs"
+                        placeholder="Search roles, skills, or companies"
+                        value={q}
+                        onChange={(e) => Q(e.target.value)}
+                      />
+                    </form>
+                    <div className="mob-chip-scroll">
+                      <button
+                        type="button"
+                        className={'mob-scroll-chip ' + (!mode && !q ? 'active' : '')}
+                        onClick={() => {
+                          setMode('');
+                          Q('');
+                        }}
+                      >
+                        <span>All roles</span>
+                        <Icons.ArrowUpRight size={13} />
+                      </button>
+                      {['Remote', 'Hybrid', 'On-site'].map((w) => (
+                        <button
+                          key={w}
+                          type="button"
+                          className={'mob-scroll-chip ' + (mode === w ? 'active' : '')}
+                          onClick={() => setMode(mode === w ? '' : w)}
+                        >
+                          <span>{w}</span>
+                          <Icons.ArrowUpRight size={13} />
                         </button>
-                        <button className="gd-ghost-cta" onClick={() => go('performance')}>
-                          Profile performance
+                      ))}
+                      {['Software', 'Data', 'Marketing', 'Fresher'].map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          className={'mob-scroll-chip ' + (q.toLowerCase() === term.toLowerCase() ? 'active' : '')}
+                          onClick={() => Q(q.toLowerCase() === term.toLowerCase() ? '' : term)}
+                        >
+                          <span>{term}</span>
+                          <Icons.ArrowUpRight size={13} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mob-toolkit-wrap">
+                    <h3>Career toolkit</h3>
+                    <div className="mob-toolkit-row">
+                      {[
+                        ['jobs', 'All jobs', Icons.Briefcase, 'cat-indigo'],
+                        ['applied', 'Applied', Icons.Send, 'cat-amber'],
+                        ['saved', 'Saved', Icons.Bookmark, 'cat-emerald'],
+                        ['invitations', 'Invites', Icons.Mail, 'cat-rose'],
+                        ['performance', 'Insights', Icons.TrendingUp, 'cat-cyan'],
+                      ].map(([target, text, ToolIcon, tone]) => (
+                        <button key={target} type="button" className="mob-tool-item" onClick={() => go(target)}>
+                          <span className={`mob-tool-ic ${tone}`}>
+                            <ToolIcon size={18} />
+                          </span>
+                          <span>{text}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <section className="naukri-dash-promo">
+                    <div>
+                      <h2>Stand out to top recruiters</h2>
+                      <ul className="naukri-promo-points">
+                        <li>1-click apply to verified companies</li>
+                        <li>Receive direct HR invitations</li>
+                        <li>Track every hiring stage live</li>
+                      </ul>
+                      <div className="gd-cta-row">
+                        <button className="primary" onClick={() => go('profile')}>
+                          Update profile
+                        </button>
+                        <button className="secondary" onClick={() => go('performance')}>
+                          Insights
                         </button>
                       </div>
-                    </div>
-
-                    <div className="ws-quick-pills">
-                      <button type="button" className="ws-mini-link" onClick={() => go('saved')}>
-                        <span className="ws-mini-ic cyan">
-                          <Icons.Bookmark size={16} />
-                        </span>
-                        <div>
-                          <strong>{d.saved?.length ?? 0} Saved</strong>
-                          <span>Bookmarked roles</span>
-                        </div>
-                        <Icons.ChevronRight size={15} />
-                      </button>
-                      <button type="button" className="ws-mini-link" onClick={() => go('applied')}>
-                        <span className="ws-mini-ic indigo">
-                          <Icons.Send size={16} />
-                        </span>
-                        <div>
-                          <strong>{d.applied ?? 0} Applied</strong>
-                          <span>Live hiring stages</span>
-                        </div>
-                        <Icons.ChevronRight size={15} />
-                      </button>
-                      <button type="button" className="ws-mini-link" onClick={() => go('invitations')}>
-                        <span className="ws-mini-ic emerald">
-                          <Icons.Mail size={16} />
-                        </span>
-                        <div>
-                          <strong>{d.invitations ?? 0} Invites</strong>
-                          <span>Direct HR outreach</span>
-                        </div>
-                        <Icons.ChevronRight size={15} />
-                      </button>
                     </div>
                   </section>
-                </>
-              ) : (
-                <section className="showcase-band" style={{ marginTop: 0, marginBottom: 16 }}>
-                  <div className="showcase-header" style={{ marginBottom: 12 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                      <GlassCluster className="showcase-art" />
-                      <div>
-                        <h2>Curated for your profile</h2>
-                        <p>
-                          Showing {list.length} matched {list.length === 1 ? 'role' : 'roles'} based on your skills and preferences.
-                        </p>
-                      </div>
+
+                  <section className="panel naukri-rec-card" style={{ marginTop: 0 }}>
+                    <div className="line" style={{ marginBottom: 10 }}>
+                      <h2 style={{ margin: 0, fontSize: 18 }}>Recommended jobs for you</h2>
+                      <button type="button" className="link" style={{ padding: '2px 6px' }} onClick={() => go('jobs')}>
+                        View all <Icons.ChevronRight size={14} />
+                      </button>
                     </div>
-                    <button className="dark-cta" onClick={() => go('profile')}>
-                      Refine preferences
+
+                    <div className="naukri-tabs" role="tablist" aria-label="Filter recommended jobs">
+                      {[
+                        ['', `All roles (${d.jobs.length})`],
+                        ['Remote', 'Remote'],
+                        ['Hybrid', 'Hybrid'],
+                        ['On-site', 'On-site'],
+                      ].map(([val, text]) => (
+                        <button
+                          key={val || 'all'}
+                          type="button"
+                          className={'naukri-tab ' + (mode === val ? 'active' : '')}
+                          onClick={() => setMode(val)}
+                        >
+                          {text}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="filter" style={{ marginTop: 14, marginBottom: 14 }}>
+                      <input placeholder="Search job title, skill, company" value={q} onChange={(e) => Q(e.target.value)} />
+                      <select value={cat} onChange={(e) => Cat(e.target.value)}>
+                        <option value="">All categories</option>
+                        {Object.keys(d.categories).map((c) => (
+                          <option key={c}>{c}</option>
+                        ))}
+                      </select>
+                      <input placeholder="Location" value={loc} onChange={(e) => L(e.target.value)} />
+                    </div>
+
+                    {list.length ? (
+                      <div className={`jobs-grid ${list.length === 1 ? 'single-wide' : ''}`}>
+                        {list.slice(0, 6).map((j) => (
+                          <JobCard key={j.id} j={j} saved={d.saved} refresh={state.reload} compact />
+                        ))}
+                      </div>
+                    ) : (
+                      <Empty>No matching jobs found.</Empty>
+                    )}
+
+                    {list.length > 6 && (
+                      <div className="actions" style={{ justifyContent: 'center', marginTop: 14 }}>
+                        <button type="button" className="naukri-outline-btn" onClick={() => go('jobs')}>
+                          Explore all {list.length} jobs <Icons.ChevronRight size={14} />
+                        </button>
+                      </div>
+                    )}
+                  </section>
+
+                  {companies.length > 0 && (
+                    <section className="panel naukri-rec-card">
+                      <div className="line" style={{ marginBottom: 14 }}>
+                        <h2 style={{ margin: 0, fontSize: 18 }}>Explore jobs by top companies</h2>
+                        <button type="button" className="link" style={{ padding: '2px 6px' }} onClick={() => go('companies-directory')}>
+                          View all <Icons.ChevronRight size={14} />
+                        </button>
+                      </div>
+                      <div className="naukri-dash-comp-row">
+                        {companies.slice(0, 4).map((c) => (
+                          <div className="naukri-mint-comp" key={c.name}>
+                            <div className={`companyicon ${iconColor(c.name)}`} style={{ width: 46, height: 46, fontSize: 19 }}>
+                              {c.name[0].toUpperCase()}
+                            </div>
+                            <div className="naukri-mint-box">
+                              <strong>{c.name}</strong>
+                              <span className="naukri-comp-rating">
+                                <span className="star">★</span> KYC Verified · {c.count} {c.count === 1 ? 'role' : 'roles'}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              className="naukri-outline-btn compact"
+                              onClick={() => {
+                                setBrowseFilter({ q: c.name, loc: '', mode: '', type: '' });
+                                go('jobs');
+                              }}
+                            >
+                              View jobs
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </div>
+
+                <aside className="naukri-dash-rail">
+                  <div className="panel naukri-rail-card" style={{ marginTop: 0 }}>
+                    <h3 style={{ margin: '0 0 12px', fontSize: 15 }}>Your activity summary</h3>
+                    <div className="naukri-perf-box">
+                      <button type="button" className="naukri-perf-row" onClick={() => go('performance')}>
+                        <span>Profile views</span>
+                        <strong>
+                          {d.views ?? 0} <Icons.ChevronRight size={13} />
+                        </strong>
+                      </button>
+                      <button type="button" className="naukri-perf-row" onClick={() => go('performance')}>
+                        <span>Profile reactions</span>
+                        <strong>
+                          {d.reactions ?? 0} <Icons.ChevronRight size={13} />
+                        </strong>
+                      </button>
+                      <button type="button" className="naukri-perf-row" onClick={() => go('applied')}>
+                        <span>Applied jobs</span>
+                        <strong>
+                          {d.applied ?? 0} <Icons.ChevronRight size={13} />
+                        </strong>
+                      </button>
+                      <button type="button" className="naukri-perf-row" onClick={() => go('saved')}>
+                        <span>Saved roles</span>
+                        <strong>
+                          {d.saved?.length ?? 0} <Icons.ChevronRight size={13} />
+                        </strong>
+                      </button>
+                      <button type="button" className="naukri-perf-row" onClick={() => go('invitations')}>
+                        <span>Recruiter invites</span>
+                        <strong>
+                          {d.invitations ?? 0} <Icons.ChevronRight size={13} />
+                        </strong>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="panel naukri-rail-card">
+                    <span className="pill-highlight" style={{ marginBottom: 8 }}>
+                      PRO TIP
+                    </span>
+                    <h3 style={{ margin: '0 0 6px', fontSize: 15 }}>Boost recruiter responses</h3>
+                    <p className="muted" style={{ fontSize: 12.5, marginBottom: 12 }}>
+                      Profiles with an uploaded PDF resume and 5+ verified skills appear higher in recruiter searches.
+                    </p>
+                    <button type="button" className="naukri-soft-btn full" onClick={() => go('profile')}>
+                      Go to My profile
                     </button>
                   </div>
-                  <div className="status-pills-row" style={{ margin: 0 }}>
-                    {['', 'Remote', 'Hybrid', 'On-site'].map((w) => (
-                      <button
-                        key={w || 'all'}
-                        type="button"
-                        className={'filter-pill ' + (mode === w ? 'active' : '')}
-                        onClick={() => setMode(w)}
-                      >
-                        {w || 'All work modes'}
-                      </button>
-                    ))}
+                </aside>
+              </div>
+            );
+          }
+
+          return (
+            <>
+              <section className="showcase-band" style={{ marginTop: 0, marginBottom: 16 }}>
+                <div className="showcase-header" style={{ marginBottom: 12 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                    <GlassCluster className="showcase-art" />
+                    <div>
+                      <h2>Curated for your profile</h2>
+                      <p>
+                        Showing {list.length} matched {list.length === 1 ? 'role' : 'roles'} based on your skills and preferences.
+                      </p>
+                    </div>
                   </div>
-                </section>
-              )}
+                  <button className="dark-cta" onClick={() => go('profile')}>
+                    Refine preferences
+                  </button>
+                </div>
+                <div className="status-pills-row" style={{ margin: 0 }}>
+                  {['', 'Remote', 'Hybrid', 'On-site'].map((w) => (
+                    <button
+                      key={w || 'all'}
+                      type="button"
+                      className={'filter-pill ' + (mode === w ? 'active' : '')}
+                      onClick={() => setMode(w)}
+                    >
+                      {w || 'All work modes'}
+                    </button>
+                  ))}
+                </div>
+              </section>
               <div className="filter">
                 <input placeholder="Search job title, skill, company" value={q} onChange={(e) => Q(e.target.value)} />
                 <select value={cat} onChange={(e) => Cat(e.target.value)}>
@@ -869,45 +1390,7 @@ function CandidateJobs({ home = false, savedOnly = false }) {
                 <input placeholder="Location" value={loc} onChange={(e) => L(e.target.value)} />
               </div>
 
-              {home ? (
-                <>
-                  {[...new Set(list.map((j) => j.category))].map((c) => {
-                    const catList = list.filter((j) => j.category === c).slice(0, 4);
-                    return (
-                      <section key={c}>
-                        <div className="line" style={{ marginTop: 22, marginBottom: 10 }}>
-                          <h2 className="sectiontitle" style={{ margin: 0 }}>
-                            <span className="teal-badge soft" style={{ width: 30, height: 30, borderRadius: 8 }}>
-                              <Icons.Briefcase size={15} />
-                            </span>
-                            {c} jobs
-                          </h2>
-                          <button
-                            className="link"
-                            onClick={() => {
-                              Cat(c);
-                              go('jobs');
-                            }}
-                          >
-                            See all <Icons.ChevronRight size={15} />
-                          </button>
-                        </div>
-                        <div className={`jobs-grid ${catList.length === 1 ? 'single-wide' : ''}`}>
-                          {catList.map((j) => (
-                            <JobCard key={j.id} j={j} saved={d.saved} refresh={state.reload} />
-                          ))}
-                        </div>
-                      </section>
-                    );
-                  })}
-                  {!list.length && <Empty>No matching jobs yet.</Empty>}
-                  <div className="actions">
-                    <button className="dark-cta" onClick={() => go('jobs')}>
-                      Explore all jobs <Icons.ChevronRight size={15} />
-                    </button>
-                  </div>
-                </>
-              ) : list.length ? (
+              {list.length ? (
                 <div className={`jobs-grid ${list.length === 1 ? 'single-wide' : ''}`}>
                   {list.map((j) => (
                     <JobCard key={j.id} j={j} saved={d.saved} refresh={state.reload} />
@@ -974,6 +1457,7 @@ function PublicHome() {
   const [q, Q] = useState('');
   const [loc, L] = useState('');
   const [mode, M] = useState('');
+  const [compCat, setCompCat] = useState('');
   const s = useData('/jobs');
 
   function runSearch(e) {
@@ -988,20 +1472,38 @@ function PublicHome() {
   }
 
   const companies = groupCompanies(s.data);
+  const compCategories = [...new Set(companies.map((c) => c.category).filter(Boolean))];
+  const visibleCompanies = companies.filter((c) => !compCat || c.category === compCat);
+
+  const popularRoleTiles = [
+    { label: 'Software & Full Stack', count: 'Tech & Product', q: 'Software' },
+    { label: 'Data & Analytics', count: 'AI & ML Roles', q: 'Data' },
+    { label: 'Engineering & QA', count: 'Core Engineering', q: 'Engineer' },
+    { label: 'Remote Positions', count: 'Work from home', mode: 'Remote' },
+    { label: 'Marketing & Growth', count: 'Brand & Sales', q: 'Marketing' },
+    { label: 'Freshers & Interns', count: 'Entry Level', type: 'Internship' },
+  ];
 
   return (
     <>
-      <div className="top-search-strip">
+      <section className="naukri-home-hero">
+        <h1>Find your dream job now</h1>
+        <p>
+          {s.data?.length
+            ? `${s.data.length} verified ${s.data.length === 1 ? 'role' : 'roles'} across ${companies.length} hiring ${companies.length === 1 ? 'company' : 'companies'} for you to explore`
+            : 'Verified jobs from KYC-approved companies for you to explore'}
+        </p>
+
         <form className="naukri-search-bar full" onSubmit={runSearch}>
           <div className="search-field">
             <Icons.Search size={17} />
-            <input placeholder="Search jobs by skill, role, or company" value={q} onChange={(e) => Q(e.target.value)} />
+            <input placeholder="Enter skills / designations / companies" value={q} onChange={(e) => Q(e.target.value)} />
           </div>
           <div className="search-divider" />
           <div className="search-field small">
             <Icons.Globe size={16} />
-            <select aria-label="Work arrangement" value={mode} onChange={(e) => M(e.target.value)}>
-              <option value="">Work mode</option>
+            <select aria-label="Work mode" value={mode} onChange={(e) => M(e.target.value)}>
+              <option value="">Select work mode</option>
               <option value="On-site">On-site</option>
               <option value="Hybrid">Hybrid</option>
               <option value="Remote">Remote</option>
@@ -1010,226 +1512,89 @@ function PublicHome() {
           <div className="search-divider" />
           <div className="search-field small">
             <Icons.MapPin size={17} />
-            <input placeholder="City or remote" value={loc} onChange={(e) => L(e.target.value)} />
+            <input placeholder="Enter location" value={loc} onChange={(e) => L(e.target.value)} />
           </div>
           <button type="submit" className="naukri-search-btn">
-            Search jobs
+            Search
           </button>
         </form>
-        <div className="quick-chips strip">
-          <span className="label">Trending:</span>
-          {['Software', 'Data', 'Marketing', 'Remote'].map((term) => (
-            <button
-              key={term}
-              type="button"
-              className="quick-chip"
-              onClick={() => openShortcut(term === 'Remote' ? { mode: 'Remote' } : { q: term })}
-            >
-              {term}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      <section className="gd-dark-stage gd-full">
-        <div className="gd-stage-copy">
-          <span className="gd-eyebrow">KYC-VERIFIED HIRING NETWORK</span>
-          <h1>
-            Find the right role.
-            <br />
-            Move with <span className="hero-accent">clarity.</span>
-          </h1>
-          <p>
-            Explore curated opportunities from verified companies, check instant skill match scores, and track every stage from shortlist to offer.
-          </p>
-          <div className="gd-cta-row">
-            <button type="button" className="gd-white-cta" onClick={() => go('jobs')}>
-              Browse open jobs <Icons.ArrowRight size={15} />
-            </button>
-            <button type="button" className="gd-ghost-cta" onClick={() => go('register')}>
-              Create free profile
-            </button>
-          </div>
-
-          <div className="hero-proof-row">
-            <span>
-              <Icons.Check size={14} /> 100% KYC-verified employers
-            </span>
-            <span>
-              <Icons.Briefcase size={14} /> {s.data?.length ? `${s.data.length} active ${s.data.length === 1 ? 'opening' : 'openings'}` : 'Direct company roles'}
-            </span>
-            <span>
-              <Icons.Building size={14} /> {companies.length ? `${companies.length} hiring ${companies.length === 1 ? 'partner' : 'partners'}` : 'Live stage tracking'}
-            </span>
-          </div>
-        </div>
-
-        <div className="gd-stage-visual" aria-hidden="true">
-          <HeroPortalVisual className="gd-hero-svg" />
+        <div className="naukri-cat-chips" aria-label="Popular job categories">
+          {categoryShortcuts.map((sc) => {
+            const CatIcon = sc.icon;
+            return (
+              <button key={sc.label} type="button" className="category-pill-card naukri-chip" onClick={() => openShortcut(sc)}>
+                <span className={`category-pill-icon ${sc.tone || ''}`}>
+                  <CatIcon size={16} />
+                </span>
+                <span>{sc.label}</span>
+                <span className="arrow">
+                  <Icons.ChevronRight size={14} />
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      <div className="category-strip" aria-label="Trending job categories">
-        {categoryShortcuts.map((sc) => {
-          const CatIcon = sc.icon;
-          return (
-            <button key={sc.label} type="button" className="category-pill-card" onClick={() => openShortcut(sc)}>
-              <span className={`category-pill-icon ${sc.tone || ''}`}>
-                <CatIcon size={17} />
-              </span>
-              <span>{sc.label}</span>
-              <span className="arrow">
-                <Icons.ChevronRight size={15} />
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <section className="showcase-band">
-        <div className="showcase-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <GlassCluster className="showcase-art" />
-            <div>
-              <h2>More ways to grow</h2>
-              <p>Everything candidates and hiring teams need, crafted for clarity and speed.</p>
-            </div>
-          </div>
-          <button className="secondary" onClick={() => go('services')}>
-            Explore all services <Icons.ChevronRight size={15} />
-          </button>
-        </div>
-
-        <div className="billing-grid">
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.User size={20} />
-              </span>
-              <span className="pill-highlight">For Candidates</span>
-            </div>
-            <div>
-              <h2>Smart Profile & Resume</h2>
-              <p className="billing-plan-desc">Build a structured Naukri-ready profile with skills, projects, resume uploads, and visibility controls.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">Free Setup</span>
-                <strong className="billing-price">Match Ready</strong>
-                <span className="billing-terms">Skill & role matching</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                Build profile
+      <section className="naukri-section centered">
+        <div className="naukri-section-head">
+          <h2>Featured companies actively hiring</h2>
+          {compCategories.length > 0 && (
+            <div className="naukri-filter-pills">
+              <button type="button" className={'naukri-filter-pill ' + (!compCat ? 'active' : '')} onClick={() => setCompCat('')}>
+                All
               </button>
+              {compCategories.map((catName) => (
+                <button
+                  key={catName}
+                  type="button"
+                  className={'naukri-filter-pill ' + (compCat === catName ? 'active' : '')}
+                  onClick={() => setCompCat(compCat === catName ? '' : catName)}
+                >
+                  {catName}
+                </button>
+              ))}
             </div>
-          </div>
-
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.Sparkles size={20} />
-              </span>
-              <span className="pill-highlight">Direct Connect</span>
-            </div>
-            <div>
-              <h2>Recruiter Invitations</h2>
-              <p className="billing-plan-desc">Get discovered by verified companies and receive direct invitations for roles that fit your profile.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">1-Click Apply</span>
-                <strong className="billing-price">Live Status</strong>
-                <span className="billing-terms">Shortlist to offer tracking</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('jobs')}>
-                Browse jobs
-              </button>
-            </div>
-          </div>
-
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.Building size={20} />
-              </span>
-              <span className="pill-highlight">For Employers</span>
-            </div>
-            <div>
-              <h2>Verified Hiring Suite</h2>
-              <p className="billing-plan-desc">Publish jobs with custom screening forms, collaborate with HR members, and invite matched talent.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">KYC Verified</span>
-                <strong className="billing-price">Full ATS</strong>
-                <span className="billing-terms">Team & pipeline controls</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                Hire talent
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="showcase-band companies-spotlight">
-        <div className="showcase-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="teal-badge">
-              <Icons.Building size={20} />
-            </span>
-            <div>
-              <h2>Top companies hiring now</h2>
-              <p>Verified employers actively reviewing applications on Jobsandraa.</p>
-            </div>
-          </div>
-          <button className="showcase-all-btn" onClick={() => go('companies-directory')}>
-            View all companies <Icons.ChevronRight size={15} />
-          </button>
+          )}
         </div>
 
         <Loading state={s}>
           {() =>
-            companies.length ? (
-              <div className="companies-stage">
-                {companies.slice(0, 4).map((c) => (
-                  <div className="company-card colorful" key={c.name}>
-                    <div className="line">
+            visibleCompanies.length ? (
+              <>
+                <div className="naukri-companies-grid">
+                  {visibleCompanies.slice(0, 4).map((c) => (
+                    <div className="naukri-comp-card" key={c.name}>
                       <div className={`companyicon ${iconColor(c.name)}`}>{c.name[0].toUpperCase()}</div>
-                      <span className="tag tag--success">
-                        <span className="live-dot-mini" /> {c.count} {c.count === 1 ? 'open role' : 'open roles'}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="pill-highlight" style={{ marginBottom: 8 }}>
-                        KYC Verified
-                      </span>
-                      <h3 style={{ margin: '0 0 6px', fontSize: 17.5 }}>{c.name}</h3>
-                      <div className="company-meta-pills">
-                        <span>
-                          <Icons.Layers size={13} /> {c.category}
+                      <div className="naukri-comp-box">
+                        <h3>{c.name}</h3>
+                        <span className="naukri-comp-rating">
+                          <span className="star">★</span> KYC Verified · {c.count} {c.count === 1 ? 'role' : 'roles'}
                         </span>
-                        {c.locations.length > 0 && (
-                          <span>
-                            <Icons.MapPin size={13} /> {c.locations.slice(0, 2).join(', ')}
-                          </span>
-                        )}
                       </div>
-                    </div>
-                    <div className="company-card-foot">
+                      <p className="naukri-comp-desc">
+                        {c.category} {c.locations.length ? `· ${c.locations.slice(0, 2).join(', ')}` : '· Actively hiring'}
+                      </p>
                       <button
-                        className="brand-cta full"
+                        type="button"
+                        className="naukri-soft-btn"
                         onClick={() => {
                           setBrowseFilter({ q: c.name, loc: '', mode: '', type: '' });
                           go('jobs');
                         }}
                       >
-                        View open jobs <Icons.ArrowRight size={14} />
+                        View jobs
                       </button>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+                <div style={{ marginTop: 20 }}>
+                  <button type="button" className="naukri-outline-btn" onClick={() => go('companies-directory')}>
+                    View all companies
+                  </button>
+                </div>
+              </>
             ) : (
               <Empty>No active employers published yet. Check back soon or sign in as an employer to post a job.</Empty>
             )
@@ -1237,16 +1602,37 @@ function PublicHome() {
         </Loading>
       </section>
 
-      <section className="positions-section">
-        <div className="showcase-header" style={{ marginBottom: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="teal-badge">
-              <Icons.Briefcase size={20} />
-            </span>
-            <div>
-              <h2>Latest open positions</h2>
-              <p>Freshly published roles across categories and work arrangements.</p>
-            </div>
+      <section className="naukri-roles-stage">
+        <div className="naukri-roles-copy">
+          <div className="naukri-roles-illus" aria-hidden="true">
+            <HeroPortalVisual className="naukri-roles-svg" />
+          </div>
+          <h2>Discover jobs across popular roles</h2>
+          <p>Select a role and we&apos;ll show you relevant verified jobs for it!</p>
+        </div>
+
+        <div className="naukri-roles-panel">
+          <div className="naukri-roles-grid">
+            {popularRoleTiles.map((rt) => (
+              <button key={rt.label} type="button" className="naukri-role-tile" onClick={() => openShortcut(rt)}>
+                <div>
+                  <strong>{rt.label}</strong>
+                  <span>{rt.count}</span>
+                </div>
+                <Icons.ChevronRight size={15} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="naukri-section">
+        <div className="naukri-section-head row">
+          <div>
+            <h2>Latest open positions</h2>
+            <p className="muted" style={{ margin: 0 }}>
+              Freshly published roles across categories and work modes
+            </p>
           </div>
           <button className="showcase-all-btn" onClick={() => go('jobs')}>
             See all jobs <Icons.ChevronRight size={15} />
@@ -1256,7 +1642,7 @@ function PublicHome() {
         <Loading state={s}>
           {(d) =>
             d.length ? (
-              <div className="jobs-grid public-jobs-grid">
+              <div className="jobs-grid">
                 {d.slice(0, 4).map((j) => (
                   <JobCard key={j.id} j={j} publicMode />
                 ))}
@@ -1268,94 +1654,39 @@ function PublicHome() {
         </Loading>
       </section>
 
-      <section className="showcase-band journey-band">
-        <div className="showcase-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="teal-badge">
-              <Icons.TrendingUp size={20} />
-            </span>
-            <div>
-              <h2>How Jobsandraa works</h2>
-              <p>Simple, transparent steps from profile setup to final offer.</p>
-            </div>
+      <section className="naukri-pro-banner">
+        <div className="naukri-pro-left">
+          <div className="naukri-pro-emblem">
+            <BrandLogo size={38} />
           </div>
-          <button className="showcase-all-btn" onClick={() => go('register')}>
-            Get started free <Icons.ChevronRight size={15} />
-          </button>
-        </div>
-
-        <div className="journey-grid">
-          <div className="step-card accent-cyan">
-            <div className="billing-plan-head">
-              <span className="category-pill-icon cat-cyan">
-                <Icons.User size={19} />
-              </span>
-              <span className="pill-highlight">STEP 01</span>
-            </div>
-            <h3>Build a complete profile</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Add skills, employment timeline, resume, and career preferences in minutes with live completeness tracking.
+          <div>
+            <h2>Accelerate your job search &amp; verified hiring</h2>
+            <p className="muted" style={{ margin: '2px 0 12px' }}>
+              Build your Jobsandraa profile, get direct recruiter invitations, or hire KYC-verified talent.
             </p>
-            <button type="button" className="step-link" onClick={() => go('register')}>
-              Create profile <Icons.ChevronRight size={14} />
-            </button>
-          </div>
-          <div className="step-card accent-indigo">
-            <div className="billing-plan-head">
-              <span className="category-pill-icon cat-indigo">
-                <Icons.Sparkles size={19} />
-              </span>
-              <span className="pill-highlight">STEP 02</span>
+            <div className="naukri-pro-pills">
+              <button type="button" onClick={() => go('register')}>
+                <Icons.FileText size={14} /> Smart Resume Profile <Icons.ChevronRight size={13} />
+              </button>
+              <button type="button" onClick={() => go('jobs')}>
+                <Icons.Sparkles size={14} /> Skill Match Feed <Icons.ChevronRight size={13} />
+              </button>
+              <button type="button" onClick={() => go('services')}>
+                <Icons.Building size={14} /> Employer Hiring Suite <Icons.ChevronRight size={13} />
+              </button>
             </div>
-            <h3>Match & apply cleanly</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Discover skill-matched roles from KYC-verified employers and submit applications with full sharing control.
-            </p>
-            <button type="button" className="step-link" onClick={() => go('jobs')}>
-              Browse openings <Icons.ChevronRight size={14} />
-            </button>
-          </div>
-          <div className="step-card accent-emerald">
-            <div className="billing-plan-head">
-              <span className="category-pill-icon cat-emerald">
-                <Icons.CheckCircle size={19} />
-              </span>
-              <span className="pill-highlight">STEP 03</span>
-            </div>
-            <h3>Track every stage</h3>
-            <p className="muted" style={{ margin: 0 }}>
-              Monitor shortlist, interview, and offer updates in real time alongside direct recruiter invitations.
-            </p>
-            <button type="button" className="step-link" onClick={() => go('login')}>
-              View dashboard <Icons.ChevronRight size={14} />
-            </button>
           </div>
         </div>
-      </section>
-
-      <section className="split-cta-banner dark">
-        <div>
-          <span className="gd-eyebrow" style={{ marginBottom: 10 }}>
-            START IN MINUTES
-          </span>
-          <h2>Ready to take the next step?</h2>
-          <p>Create your free candidate profile or register your company to start hiring verified talent.</p>
-        </div>
-        <div className="gd-cta-row">
-          <button className="gd-cyan-cta" onClick={() => go('register')}>
-            Register free <Icons.ArrowRight size={15} />
-          </button>
-          <button className="gd-ghost-cta" onClick={() => go('jobs')}>
-            Browse all jobs
-          </button>
-        </div>
+        <button type="button" className="primary naukri-pro-cta" onClick={() => go('register')}>
+          Get started free
+        </button>
       </section>
     </>
   );
 }
 
 function JobsBoard() {
-  const { browseFilter, setBrowseFilter } = useContext(C);
+  const { go, browseFilter, setBrowseFilter } = useContext(C);
   const [q, Q] = useState(browseFilter?.q || '');
   const [loc, L] = useState(browseFilter?.loc || '');
   const [mode, M] = useState(browseFilter?.mode || '');
@@ -1378,15 +1709,42 @@ function JobsBoard() {
     setBrowseFilter({ q: '', loc: '', mode: '', type: '' });
   }
 
+  const appliedCount = [q, loc, mode, type].filter(Boolean).length;
+  const quickRoles = [
+    ['Software Jobs', { q: 'Software' }],
+    ['Data Science Jobs', { q: 'Data' }],
+    ['Remote Jobs', { mode: 'Remote' }],
+    ['Engineering Jobs', { q: 'Engineer' }],
+    ['Full-time Jobs', { type: 'Full-time' }],
+    ['Internship Jobs', { type: 'Internship' }],
+  ];
+
   return (
-    <Page title="Explore jobs" sub="Filter open positions by skills, company, location, work mode, and employment type.">
-      <div className="jobs-board">
+    <>
+      <div className="naukri-jobs-chipbar">
+        {quickRoles.map(([labelText, patch]) => (
+          <button
+            key={labelText}
+            type="button"
+            className="naukri-jobs-qchip"
+            onClick={() => {
+              if (patch.q !== undefined) Q(patch.q);
+              if (patch.mode !== undefined) M(patch.mode);
+              if (patch.type !== undefined) T(patch.type);
+            }}
+          >
+            {labelText}
+          </button>
+        ))}
+      </div>
+
+      <div className="jobs-board naukri-jobs-3col">
         <div className="jobs-sidebar">
           <div className="line">
-            <h3 style={{ margin: 0 }}>All filters</h3>
-            {(q || loc || mode || type) && (
+            <h3 style={{ margin: 0 }}>All Filters</h3>
+            {appliedCount > 0 && (
               <button type="button" className="link" style={{ padding: 0, fontSize: 12.5 }} onClick={clearAll}>
-                Reset
+                Applied ({appliedCount}) · Reset
               </button>
             )}
           </div>
@@ -1424,18 +1782,20 @@ function JobsBoard() {
           </div>
         </div>
 
-        <div>
+        <div style={{ minWidth: 0 }}>
           <Loading state={s}>
             {(d) => {
               const filtered = d.filter((j) => (!mode || j.work_arrangement === mode) && (!type || j.employment_type === type));
+              const companies = groupCompanies(d);
               return (
                 <>
-                  <div className="panel line" style={{ marginTop: 0, padding: '14px 18px' }}>
+                  <div className="panel line" style={{ marginTop: 0, padding: '13px 18px' }}>
                     <strong>
-                      {filtered.length} {filtered.length === 1 ? 'opportunity' : 'opportunities'} found
+                      1 - {filtered.length} {filtered.length === 1 ? 'Job' : 'Jobs'} found
                     </strong>
-                    <span className="muted">Sign in as a candidate to save jobs and apply with one click</span>
+                    <span className="muted">Verified roles across employers</span>
                   </div>
+
                   {filtered.length ? (
                     <div className="jobs-stack">
                       {filtered.map((j) => (
@@ -1445,13 +1805,85 @@ function JobsBoard() {
                   ) : (
                     <Empty>No jobs match your selected filters.</Empty>
                   )}
+
+                  <div className="naukri-feed-cta">
+                    <div>
+                      <strong>Make the most out of Jobsandraa by registering for free!</strong>
+                      <div className="naukri-feed-checks">
+                        <span>
+                          <Icons.Check size={13} /> Personalised job recommendations
+                        </span>
+                        <span>
+                          <Icons.Check size={13} /> Real-time application updates
+                        </span>
+                        <span>
+                          <Icons.Check size={13} /> Direct recruiter invitations
+                        </span>
+                      </div>
+                    </div>
+                    <button type="button" className="naukri-coral-btn" onClick={() => go('register')}>
+                      Register for free
+                    </button>
+                  </div>
+
+                  {companies.length > 0 && (
+                    <div className="naukri-mob-featured-note">
+                      <span className="muted">{companies.length} KYC-verified hiring companies active now</span>
+                    </div>
+                  )}
                 </>
               );
             }}
           </Loading>
         </div>
+
+        <aside className="naukri-jobs-right">
+          <Loading state={s}>
+            {(d) => {
+              const featured = groupCompanies(d).slice(0, 4);
+              return (
+                <>
+                  {featured.length > 0 && (
+                    <div className="panel naukri-side-card" style={{ marginTop: 0 }}>
+                      <h4 style={{ margin: '0 0 10px', fontSize: 14 }}>See jobs in Featured Companies</h4>
+                      <div className="naukri-side-logos">
+                        {featured.map((c) => (
+                          <button
+                            key={c.name}
+                            type="button"
+                            className="naukri-side-logo-tile"
+                            onClick={() => Q(c.name)}
+                            title={c.name}
+                          >
+                            <div className={`companyicon ${iconColor(c.name)}`} style={{ width: 30, height: 30, fontSize: 13 }}>
+                              {c.name[0].toUpperCase()}
+                            </div>
+                            <span>{c.name}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="panel naukri-side-card">
+                    <span className="pill-highlight" style={{ marginBottom: 8 }}>
+                      BOOST PROFILE
+                    </span>
+                    <h4 style={{ margin: '0 0 6px', fontSize: 14.5 }}>Increase recruiter visibility</h4>
+                    <p className="muted" style={{ fontSize: 12.5, marginBottom: 12 }}>
+                      Add your key skills, uploaded resume, and work preferences to rank higher in recruiter searches.
+                    </p>
+                    <button type="button" className="link" style={{ padding: 0, fontSize: 13 }} onClick={() => go('register')}>
+                      Get started free <Icons.ChevronRight size={14} />
+                    </button>
+                  </div>
+                </>
+              );
+            }}
+          </Loading>
+        </aside>
       </div>
-    </Page>
+    </>
   );
 }
 
@@ -1459,10 +1891,12 @@ function CompaniesPage() {
   const { go, setBrowseFilter } = useContext(C);
   const [q, Q] = useState('');
   const [cat, Cat] = useState('');
+  const [selected, setSelected] = useState('');
+  const [tab, setTab] = useState('overview');
   const s = useData('/jobs');
 
   return (
-    <Page title="Companies hiring" sub="Discover verified employers currently recruiting on Jobsandraa.">
+    <Page title="Top companies hiring now" sub="Explore KYC-verified organizations actively recruiting across roles and locations.">
       <Loading state={s}>
         {(d) => {
           const allCompanies = groupCompanies(d);
@@ -1475,183 +1909,222 @@ function CompaniesPage() {
                 .toLowerCase()
                 .includes(q.trim().toLowerCase())
           );
-          const totalRoles = d?.length ?? 0;
+
+          const activeComp = selected ? allCompanies.find((c) => c.name === selected) : null;
+          if (activeComp) {
+            const compJobs = arr(d).filter((j) => (j.company || 'Employer') === activeComp.name);
+            return (
+              <div className="naukri-comp-profile">
+                <button type="button" className="link" style={{ padding: '4px 0', marginBottom: 10 }} onClick={() => setSelected('')}>
+                  ← Back to all companies
+                </button>
+                <div className="naukri-comp-cover">
+                  <div>
+                    <h2>Discover opportunities at {activeComp.name}.</h2>
+                    <span>Managed by KYC-verified employer</span>
+                  </div>
+                </div>
+                <div className="naukri-comp-headcard">
+                  <div className="naukri-comp-headrow">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
+                      <div className={`companyicon ${iconColor(activeComp.name)}`} style={{ width: 64, height: 64, fontSize: 26 }}>
+                        {activeComp.name[0].toUpperCase()}
+                      </div>
+                      <div style={{ minWidth: 0 }}>
+                        <h2 style={{ margin: '0 0 4px', fontSize: 22 }}>{activeComp.name}</h2>
+                        <span className="naukri-comp-rating">
+                          <span className="star">★</span> KYC Verified · {activeComp.count} active {activeComp.count === 1 ? 'opening' : 'openings'}
+                        </span>
+                        <div className="naukri-comp-tags">
+                          <span>{activeComp.category}</span>
+                          {activeComp.locations.map((l) => (
+                            <span key={l}>{l}</span>
+                          ))}
+                          {activeComp.modes.map((m) => (
+                            <span key={m}>{m}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="primary"
+                      onClick={() => {
+                        setBrowseFilter({ q: activeComp.name, loc: '', mode: '', type: '' });
+                        go('jobs');
+                      }}
+                    >
+                      View all jobs
+                    </button>
+                  </div>
+
+                  <div className="naukri-tabs" style={{ marginTop: 18 }}>
+                    <button type="button" className={'naukri-tab ' + (tab === 'overview' ? 'active' : '')} onClick={() => setTab('overview')}>
+                      Overview
+                    </button>
+                    <button type="button" className={'naukri-tab ' + (tab === 'jobs' ? 'active' : '')} onClick={() => setTab('jobs')}>
+                      Jobs ({compJobs.length})
+                    </button>
+                  </div>
+
+                  <div style={{ marginTop: 18 }}>
+                    {tab === 'overview' ? (
+                      <div className="naukri-comp-depts">
+                        <h3>Roles hiring at {activeComp.name}</h3>
+                        <div className="naukri-dept-grid">
+                          {activeComp.titles.map((t) => (
+                            <button
+                              key={t}
+                              type="button"
+                              className="naukri-dept-box"
+                              onClick={() => {
+                                setBrowseFilter({ q: t, loc: '', mode: '', type: '' });
+                                go('jobs');
+                              }}
+                            >
+                              <strong>{t}</strong>
+                              <span>Explore opening ›</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <h3 style={{ margin: '18px 0 12px', fontSize: 16 }}>
+                      {compJobs.length} Job {compJobs.length === 1 ? 'opening' : 'openings'} at {activeComp.name}
+                    </h3>
+                    <div className="jobs-stack">
+                      {compJobs.map((j) => (
+                        <JobCard key={j.id} j={j} publicMode solo />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
 
           return (
             <>
-              <section className="companies-hero">
-                <div className="companies-hero-main">
-                  <span className="gd-eyebrow" style={{ marginBottom: 10 }}>
-                    VERIFIED EMPLOYER DIRECTORY
-                  </span>
-                  <h2>Hire-ready companies reviewed by KYC</h2>
-                  <p>
-                    Every employer listed here passes manual verification before publishing openings. Explore active hiring teams and jump straight into open positions.
-                  </p>
-                </div>
-                <div className="companies-hero-metrics">
-                  <div className="about-ledger-item">
-                    <strong>{allCompanies.length}</strong>
-                    <span>Verified {allCompanies.length === 1 ? 'company' : 'companies'}</span>
-                  </div>
-                  <div className="about-ledger-item">
-                    <strong>{totalRoles}</strong>
-                    <span>Active {totalRoles === 1 ? 'opening' : 'openings'}</span>
-                  </div>
-                  <div className="about-ledger-item">
-                    <strong>100%</strong>
-                    <span>KYC screened</span>
-                  </div>
-                </div>
-              </section>
-
-              <div className="companies-toolbar">
-                <div className="filter" style={{ margin: 0, flex: 1 }}>
-                  <Icons.Search size={17} style={{ color: 'var(--ink-subtle)', marginLeft: 4 }} />
-                  <input
-                    placeholder="Search company name, industry, role, skill, or city"
-                    value={q}
-                    onChange={(e) => Q(e.target.value)}
-                  />
-                  {(q || cat) && (
+              <div className="naukri-comp-topband">
+                <button type="button" className={'naukri-col-tile ' + (!cat ? 'active' : '')} onClick={() => Cat('')}>
+                  <strong>All Companies</strong>
+                  <span>{allCompanies.length} Verified ›</span>
+                </button>
+                {categories.map((cName) => {
+                  const cnt = allCompanies.filter((x) => x.category === cName).length;
+                  return (
                     <button
+                      key={cName}
                       type="button"
-                      className="secondary"
-                      onClick={() => {
-                        Q('');
-                        Cat('');
-                      }}
+                      className={'naukri-col-tile ' + (cat === cName ? 'active' : '')}
+                      onClick={() => Cat(cat === cName ? '' : cName)}
                     >
-                      Clear
+                      <strong>{cName}</strong>
+                      <span>
+                        {cnt} {cnt === 1 ? 'Company' : 'Companies'} ›
+                      </span>
                     </button>
-                  )}
-                </div>
-                {categories.length > 0 && (
-                  <div className="status-pills-row" style={{ margin: 0 }}>
-                    <button type="button" className={'filter-pill ' + (!cat ? 'active' : '')} onClick={() => Cat('')}>
-                      All industries ({allCompanies.length})
-                    </button>
-                    {categories.map((cName) => (
-                      <button
-                        key={cName}
-                        type="button"
-                        className={'filter-pill ' + (cat === cName ? 'active' : '')}
-                        onClick={() => Cat(cat === cName ? '' : cName)}
-                      >
-                        {cName}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                  );
+                })}
               </div>
 
-              {companies.length ? (
-                <div className={`companies-dir-grid ${companies.length === 1 ? 'with-trust-panel' : ''}`}>
-                  {companies.map((c) => (
-                    <article className="company-dir-card" key={c.name}>
-                      <div className="line" style={{ alignItems: 'flex-start' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
-                          <div className={`companyicon ${iconColor(c.name)}`} style={{ width: 52, height: 52, fontSize: 22 }}>
+              <div className="naukri-comp-board">
+                <aside className="jobs-sidebar">
+                  <div className="line">
+                    <h3 style={{ margin: 0 }}>All Filters</h3>
+                    {(q || cat) && (
+                      <button
+                        type="button"
+                        className="link"
+                        style={{ padding: 0, fontSize: 12.5 }}
+                        onClick={() => {
+                          Q('');
+                          Cat('');
+                        }}
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="filter-group">
+                    <h4>Company or city</h4>
+                    <input
+                      placeholder="Search company, role, skill, city"
+                      value={q}
+                      onChange={(e) => Q(e.target.value)}
+                      style={{ width: '100%' }}
+                    />
+                  </div>
+
+                  {categories.length > 0 && (
+                    <div className="filter-group">
+                      <h4>Industry</h4>
+                      <div className="filter-pills">
+                        <button type="button" className={'filter-pill ' + (!cat ? 'active' : '')} onClick={() => Cat('')}>
+                          All ({allCompanies.length})
+                        </button>
+                        {categories.map((cName) => (
+                          <button
+                            key={cName}
+                            type="button"
+                            className={'filter-pill ' + (cat === cName ? 'active' : '')}
+                            onClick={() => Cat(cat === cName ? '' : cName)}
+                          >
+                            {cName}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </aside>
+
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ marginBottom: 12, fontSize: 13.5, fontWeight: 700, color: 'var(--ink-strong)' }}>
+                    Showing {companies.length} verified {companies.length === 1 ? 'company' : 'companies'}
+                  </div>
+
+                  {companies.length ? (
+                    <div className="naukri-dir-grid">
+                      {companies.map((c) => (
+                        <button type="button" className="naukri-dir-comp" key={c.name} onClick={() => setSelected(c.name)}>
+                          <div className={`companyicon ${iconColor(c.name)}`} style={{ width: 52, height: 52, fontSize: 21 }}>
                             {c.name[0].toUpperCase()}
                           </div>
-                          <div style={{ minWidth: 0 }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
-                              <span className="pill-highlight">KYC Verified</span>
-                              <span className="tag tag--success">
-                                <span className="live-dot-mini" /> {c.count} {c.count === 1 ? 'open role' : 'open roles'}
-                              </span>
+                          <div className="naukri-dir-body">
+                            <strong>{c.name}</strong>
+                            <span className="naukri-comp-rating">
+                              <span className="star">★</span> KYC Verified · {c.count} open {c.count === 1 ? 'role' : 'roles'}
+                            </span>
+                            <div className="naukri-dir-tags">
+                              <span>{c.category}</span>
+                              {c.locations[0] && <span>{c.locations[0]}</span>}
                             </div>
-                            <h3 style={{ margin: 0, fontSize: 18.5 }}>{c.name}</h3>
                           </div>
-                        </div>
-                      </div>
-
-                      <div className="company-dir-meta">
-                        <span>
-                          <Icons.Layers size={14} /> {c.category}
-                        </span>
-                        {c.locations.length > 0 && (
-                          <span>
-                            <Icons.MapPin size={14} /> {c.locations.join(', ')}
-                          </span>
-                        )}
-                        {c.modes.length > 0 && (
-                          <span>
-                            <Icons.Globe size={14} /> {c.modes.join(' · ')}
-                          </span>
-                        )}
-                      </div>
-
-                      {c.titles.length > 0 && (
-                        <div className="company-openings-preview">
-                          <small>Currently hiring for</small>
-                          <div className="company-role-chips">
-                            {c.titles.map((t) => (
-                              <span key={t} className="company-role-chip">
-                                <Icons.Briefcase size={12} /> {t}
-                              </span>
-                            ))}
-                          </div>
-                          {c.skills.length > 0 && (
-                            <div className="skills" style={{ margin: '8px 0 0' }}>
-                              {c.skills.map((sk) => (
-                                <span key={sk}>{sk}</span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="company-dir-foot">
-                        <span className="muted" style={{ fontSize: 12.5 }}>
-                          Direct company applications
-                        </span>
-                        <button
-                          className="dark-cta"
-                          onClick={() => {
-                            setBrowseFilter({ q: c.name, loc: '', mode: '', type: '' });
-                            go('jobs');
-                          }}
-                        >
-                          See {c.count} open {c.count === 1 ? 'role' : 'roles'} <Icons.ArrowRight size={14} />
+                          <Icons.ChevronRight size={17} />
                         </button>
-                      </div>
-                    </article>
-                  ))}
-
-                  {companies.length === 1 && (
-                    <aside className="company-trust-aside">
-                      <span className="teal-badge">
-                        <Icons.ShieldCheck size={20} />
-                      </span>
-                      <div>
-                        <h3>Employer KYC Standard</h3>
-                        <p className="muted" style={{ margin: '6px 0 0', lineHeight: 1.55 }}>
-                          All hiring organizations on Jobsandraa undergo company registration verification before roles go live.
-                        </p>
-                      </div>
-                      <ul className="about-pillar-list" style={{ margin: 0, borderColor: '#e2e8f0' }}>
-                        <li>
-                          <Icons.Check size={14} /> Official corporate details checked
-                        </li>
-                        <li>
-                          <Icons.Check size={14} /> Direct candidate-to-HR tracking
-                        </li>
-                        <li>
-                          <Icons.Check size={14} /> Protected application privacy
-                        </li>
-                      </ul>
-                      <div className="actions" style={{ marginTop: 'auto', marginBottom: 0 }}>
-                        <button type="button" className="secondary" style={{ width: '100%' }} onClick={() => go('register')}>
-                          Hiring? Register your company <Icons.ChevronRight size={14} />
-                        </button>
-                      </div>
-                    </aside>
+                      ))}
+                    </div>
+                  ) : (
+                    <Empty>No matching hiring companies found.</Empty>
                   )}
+
+                  <div className="naukri-comp-reg-strip">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <span className="teal-badge">
+                        <Icons.Briefcase size={18} />
+                      </span>
+                      <span>
+                        Create your job profile for free on Jobsandraa to explore top verified jobs and apply with one click.
+                      </span>
+                    </div>
+                    <button type="button" className="naukri-coral-btn" onClick={() => go('register')}>
+                      Register now
+                    </button>
+                  </div>
                 </div>
-              ) : (
-                <Empty>No matching hiring companies found.</Empty>
-              )}
+              </div>
             </>
           );
         }}
@@ -1663,153 +2136,69 @@ function CompaniesPage() {
 function ServicesPage() {
   const { go } = useContext(C);
   return (
-    <Page title="Services & solutions" sub="Tools built for modern job seekers and verified recruitment teams.">
-      <section className="showcase-band seeker-suite" style={{ marginTop: 0 }}>
-        <div className="showcase-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="teal-badge">
-              <Icons.User size={20} />
-            </span>
-            <div>
-              <h2>For job seekers</h2>
-              <p>Present your best self and move faster from discovery to offer.</p>
-            </div>
-          </div>
-          <span className="pill-highlight">Candidate Suite</span>
+    <Page title="Career & hiring services" sub="Tools built for modern job seekers and KYC-verified recruitment teams.">
+      <section className="naukri-360-hero">
+        <div>
+          <span className="naukri-360-kicker">ELEVATE YOUR CAREER</span>
+          <h2>Unlock Smart Profile, Skill Insights &amp; Verified Hiring</h2>
+          <p>Stand out to verified recruiters or build your organization&apos;s hiring pipeline with zero clutter.</p>
         </div>
-        <div className="billing-grid">
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.FileText size={20} />
-              </span>
-              <span className="pill-highlight">Resume & Studio</span>
-            </div>
-            <div>
-              <h2>Profile Completeness</h2>
-              <p className="billing-plan-desc">Showcase employment timelines, IT skills, certifications, video profiles, and tailored career preferences.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">OneDrive Vault</span>
-                <strong className="billing-price">Match Ready</strong>
-                <span className="billing-terms">Structured resume & media</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                Get started
-              </button>
-            </div>
-          </div>
-
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.TrendingUp size={20} />
-              </span>
-              <span className="pill-highlight">Analytics</span>
-            </div>
-            <div>
-              <h2>Profile Performance</h2>
-              <p className="billing-plan-desc">Track recruiter profile views, profile reactions, and direct invitations in one clear activity log.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">Live Insights</span>
-                <strong className="billing-price">Real-time</strong>
-                <span className="billing-terms">Views, reactions & invites</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                View insights
-              </button>
-            </div>
-          </div>
-
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="teal-badge">
-                <Icons.ShieldCheck size={20} />
-              </span>
-              <span className="pill-highlight">Privacy First</span>
-            </div>
-            <div>
-              <h2>Controlled Sharing</h2>
-              <p className="billing-plan-desc">Personal & diversity details stay private; share media and resumes only with employers you apply to.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">Per-Application</span>
-                <strong className="billing-price">100% Opt-in</strong>
-                <span className="billing-terms">Your data stays in your control</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('jobs')}>
-                Browse jobs
-              </button>
-            </div>
-          </div>
-        </div>
+        <button type="button" className="naukri-gold-cta" onClick={() => go('register')}>
+          Get started free
+        </button>
       </section>
 
-      <section className="showcase-band employer-suite">
-        <div className="showcase-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span className="violet-badge">
-              <Icons.Building size={20} />
+      <div className="naukri-360-tools">
+        {[
+          ['Smart Profile', 'Structure resume & skills', Icons.FileText, 'cat-amber', () => go('login')],
+          ['Profile Performance', 'Track recruiter views', Icons.TrendingUp, 'cat-blue', () => go('login')],
+          ['Matched Jobs', 'Explore curated roles', Icons.Briefcase, 'cat-indigo', () => go('jobs')],
+          ['Employer Suite', 'Verify KYC & post jobs', Icons.Building, 'cat-emerald', () => go('register')],
+        ].map(([titleText, subText, ToolIcon, tone, action]) => (
+          <button key={titleText} type="button" className="naukri-360-tool" onClick={action}>
+            <span className={`category-pill-icon ${tone}`}>
+              <ToolIcon size={19} />
             </span>
-            <div>
-              <h2>For employers & HR teams</h2>
-              <p>Streamlined screening, KYC trust, and collaborative hiring workflows.</p>
-            </div>
-          </div>
-          <span className="pill-highlight">Recruiter Suite</span>
-        </div>
-        <div className="billing-grid two-up">
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="violet-badge">
-                <Icons.Briefcase size={20} />
-              </span>
-              <span className="pill-highlight">Screening</span>
-            </div>
-            <div>
-              <h2>Custom Application Forms</h2>
-              <p className="billing-plan-desc">Attach up to 30 tailored screening questions to any job post and share direct application links.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">Up to 30 Prompts</span>
-                <strong className="billing-price">Built-in</strong>
-                <span className="billing-terms">Snapshot saved per applicant</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                Post a job
-              </button>
-            </div>
-          </div>
+            <strong>{titleText}</strong>
+            <span>{subText}</span>
+          </button>
+        ))}
+      </div>
 
-          <div className="billing-plan">
-            <div className="billing-plan-head">
-              <span className="violet-badge">
-                <Icons.Users size={20} />
-              </span>
-              <span className="pill-highlight">Teamwork</span>
-            </div>
-            <div>
-              <h2>HR Team & Invitations</h2>
-              <p className="billing-plan-desc">Onboard multiple HR recruiters under your verified company account and invite top-matched talent.</p>
-            </div>
-            <div className="billing-plan-footer">
-              <div className="billing-price-block">
-                <span className="pill-highlight">KYC Verified</span>
-                <strong className="billing-price">Shared Credits</strong>
-                <span className="billing-terms">Unified company billing</span>
-              </div>
-              <button className="dark-cta" onClick={() => go('login')}>
-                Register company
-              </button>
-            </div>
+      <div className="naukri-360-rows">
+        <div className="naukri-360-row cream">
+          <div className="naukri-360-row-copy">
+            <span className="pill-highlight">For Job Seekers</span>
+            <h3>Build a career-ready professional profile in minutes</h3>
+            <p>Showcase employment timelines, IT skills, certifications, video profiles, OneDrive resumes, and career preferences.</p>
           </div>
+          <button type="button" className="primary" onClick={() => go('login')}>
+            Build profile
+          </button>
         </div>
-      </section>
+
+        <div className="naukri-360-row lavender">
+          <div className="naukri-360-row-copy">
+            <span className="pill-highlight">Analytics &amp; Invites</span>
+            <h3>Track profile views, reactions &amp; direct HR invitations</h3>
+            <p>See live recruiter interactions alongside opt-in privacy controls that keep personal details protected.</p>
+          </div>
+          <button type="button" className="primary" onClick={() => go('login')}>
+            View insights
+          </button>
+        </div>
+
+        <div className="naukri-360-row sky">
+          <div className="naukri-360-row-copy">
+            <span className="pill-highlight">For Employers &amp; HR</span>
+            <h3>Custom application forms &amp; verified HR team pipelines</h3>
+            <p>Verify company KYC fast, attach up to 30 custom screening prompts per role, invite candidates, and manage HR recruiters.</p>
+          </div>
+          <button type="button" className="primary" onClick={() => go('register')}>
+            Register company
+          </button>
+        </div>
+      </div>
     </Page>
   );
 }
@@ -3445,8 +3834,8 @@ function Contact({ kind }) {
                 <strong className="billing-price">Tracked</strong>
                 <span className="billing-terms">{user ? 'Viewable in Help & Support' : 'Email follow-up'}</span>
               </div>
-              <button className="ch-btn blue" onClick={() => go(user ? 'support' : 'about')}>
-                {user ? 'Open inbox' : 'Learn more'}
+              <button className="ch-btn blue" onClick={() => go(user ? 'support' : 'services')}>
+                {user ? 'Open inbox' : 'Explore services'}
               </button>
             </div>
           </div>
@@ -3501,144 +3890,6 @@ function Contact({ kind }) {
         </div>
       </section>
       </div>
-    </Page>
-  );
-}
-
-function About() {
-  const s = useData('/site');
-  const { go, user } = useContext(C);
-  return (
-    <Page title="About Jobsandraa" sub="Connecting ambitious professionals with trusted, verified companies.">
-      <Loading state={s}>
-        {(d) => (
-          <>
-            <section className="about-mission-card">
-              <div className="about-mission-main">
-                <span className="gd-eyebrow">OUR MISSION</span>
-                <h2>{d.name}</h2>
-                <p>{d.about}</p>
-                {d.contact_email && (
-                  <div className="about-contact-chip">
-                    <Icons.Mail size={14} /> Official desk:{' '}
-                    <a href={'mailto:' + d.contact_email}>{d.contact_email}</a>
-                  </div>
-                )}
-                <div className="gd-cta-row">
-                  <button className="gd-white-cta" onClick={() => go('jobs')}>
-                    Explore open jobs <Icons.ArrowRight size={15} />
-                  </button>
-                  <button className="gd-ghost-cta" onClick={() => go('companies-directory')}>
-                    Verified employers
-                  </button>
-                </div>
-              </div>
-
-              <div className="about-trust-ledger">
-                <div className="about-ledger-item">
-                  <strong>100% KYC</strong>
-                  <span>Every company manually verified before posting jobs</span>
-                </div>
-                <div className="about-ledger-item">
-                  <strong>Skill Match</strong>
-                  <span>Instant skill & location fit scoring before applying</span>
-                </div>
-                <div className="about-ledger-item">
-                  <strong>Direct Pipeline</strong>
-                  <span>Live status updates straight from HR reviewers</span>
-                </div>
-              </div>
-            </section>
-
-            <section className="about-pillars-wrap">
-              <div className="showcase-header" style={{ marginBottom: 16 }}>
-                <div>
-                  <h2>Why professionals & employers choose us</h2>
-                  <p>Built from the ground up for transparency, trust, and speed.</p>
-                </div>
-                <span className="suite-pill about-pill">Platform Standards</span>
-              </div>
-
-              <div className="about-bento-grid">
-                <article className="about-pillar pillar-emerald">
-                  <div className="about-pillar-top">
-                    <span className="ch-badge emerald">
-                      <Icons.ShieldCheck size={20} />
-                    </span>
-                    <span className="about-num">01</span>
-                  </div>
-                  <h3>KYC-Verified Employers</h3>
-                  <p>
-                    Every hiring company completes registration & manual KYC screening before publishing a single open position on Jobsandraa.
-                  </p>
-                  <ul className="about-pillar-list">
-                    <li>
-                      <Icons.Check size={14} /> Verified business & GST/PAN details
-                    </li>
-                    <li>
-                      <Icons.Check size={14} /> Authorized recruiter & HR accounts only
-                    </li>
-                    <li>
-                      <Icons.Check size={14} /> Zero unverified third-party spam
-                    </li>
-                  </ul>
-                  <button className="ch-btn emerald" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} onClick={() => go(user ? 'jobs' : 'companies-directory')}>
-                    See verified employers <Icons.ArrowRight size={14} />
-                  </button>
-                </article>
-
-                <div className="about-bento-stack">
-                  <article className="about-pillar pillar-indigo">
-                    <div className="about-pillar-row">
-                      <span className="ch-badge indigo">
-                        <Icons.Sparkles size={20} />
-                      </span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div className="line" style={{ marginBottom: 4 }}>
-                          <h3>Skill-First Matching</h3>
-                          <span className="ch-tag indigo">02 · Smart Fit</span>
-                        </div>
-                        <p>
-                          Transparent skill-match scores and structured job criteria help candidates focus on roles that genuinely fit their strengths.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="about-pillar-foot">
-                      <span>Tailored skill & work-mode alignment</span>
-                      <button className="ch-btn indigo" onClick={() => go(user?.role === 'candidate' ? 'profile' : 'jobs')}>
-                        {user?.role === 'candidate' ? 'My profile' : 'Browse matched jobs'} <Icons.ChevronRight size={14} />
-                      </button>
-                    </div>
-                  </article>
-
-                  <article className="about-pillar pillar-amber">
-                    <div className="about-pillar-row">
-                      <span className="ch-badge amber">
-                        <Icons.CheckCircle size={20} />
-                      </span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div className="line" style={{ marginBottom: 4 }}>
-                          <h3>End-to-End Tracking</h3>
-                          <span className="ch-tag amber">03 · Real-Time Clarity</span>
-                        </div>
-                        <p>
-                          Follow every application stage from initial submission through shortlisting, interviews, and offers alongside direct recruiter invites.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="about-pillar-foot">
-                      <span>Transparent status timeline</span>
-                      <button className="ch-btn amber" onClick={() => go('contact')}>
-                        Contact our team <Icons.ChevronRight size={14} />
-                      </button>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </section>
-          </>
-        )}
-      </Loading>
     </Page>
   );
 }
@@ -3863,7 +4114,27 @@ function App() {
   const [menu, M] = useState(false);
   const [mobileSearch, setMobileSearch] = useState(false);
   const [navQuery, setNavQuery] = useState('');
+  const [footerOpen, setFooterOpen] = useState('');
   const [browseFilter, setBrowseFilter] = useState({ q: '', loc: '', mode: '', type: '' });
+  const candProfile = useData(user?.role === 'candidate' ? '/candidate/profile' : null);
+  const candDocs = useData(user?.role === 'candidate' ? '/documents' : null);
+
+  const cp = candProfile.data || {};
+  const cd = arr(candDocs.data);
+  const candChecks = [
+    cp.name || user?.name,
+    cp.headline,
+    cp.location,
+    cp.bio,
+    arr(cp.skills).length,
+    cp.industry,
+    arr(cp.preferred_roles).length,
+    arr(cp.preferred_cities).length,
+    arr(cp.education_history).length || cp.education,
+    arr(cp.employment_history).length || cp.employment || cp.career_stage === 'Fresher',
+    cd.some((x) => x.kind === 'resume'),
+  ];
+  const candPercent = Math.round((100 * candChecks.filter(Boolean).length) / candChecks.length);
 
   const go = (p) => {
     location.hash = p;
@@ -3892,7 +4163,6 @@ function App() {
     ['notifications', 'Notifications'],
     ['support', 'Help & support'],
     ['settings', 'Settings'],
-    ['about', 'About us'],
     ['contact', 'Contact us'],
     ['complaint', 'Complaint us'],
   ];
@@ -3901,7 +4171,6 @@ function App() {
     ['jobs', 'Jobs'],
     ['companies-directory', 'Companies'],
     ['services', 'Services'],
-    ['about', 'About'],
     ['contact', 'Contact'],
   ];
   const primaryNav = user ? links[user.role] || [] : publicNav;
@@ -3913,7 +4182,7 @@ function App() {
         <p className="muted" style={{ margin: 0 }}>Loading Jobsandraa…</p>
       </div>
     );
-  else if (['about', 'contact', 'complaint'].includes(page)) content = page === 'about' ? <About /> : <Contact kind={page} />;
+  else if (['contact', 'complaint'].includes(page)) content = <Contact kind={page} />;
   else if (page === 'services') content = <ServicesPage />;
   else if (page === 'companies-directory') content = <CompaniesPage />;
   else if (page.startsWith('job/') && (!user || user.role === 'candidate')) content = <SharedJob key={page} id={page.slice(4)} />;
@@ -3965,15 +4234,126 @@ function App() {
             {menu ? <Icons.X size={20} /> : <Icons.Menu size={20} />}
           </button>
           <button className="brand" onClick={() => go('home')}>
-            <BrandLogo size={34} dark />
+            <BrandLogo size={34} />
             <span>
               jobsandraa<span className="dot">.</span>
             </span>
           </button>
 
-          {!user && (
+          {!user ? (
             <nav className="head-nav" aria-label="Primary navigation">
-              {publicNav.map(([p, n]) => (
+              {publicNav
+                .filter(([p]) => p !== 'home')
+                .map(([p, n]) =>
+                  p === 'jobs' ? (
+                    <div className="nav-dd-wrap" key={p}>
+                      <button className={page === p ? 'active' : ''} onClick={() => go(p)}>
+                        {n}
+                      </button>
+                      <div className="nav-mega-menu" role="menu" aria-label="Jobs menu">
+                        <div>
+                          <h5>Popular categories</h5>
+                          {['Software & IT', 'Data Science', 'Marketing', 'Engineering', 'Sales'].map((term) => (
+                            <button
+                              key={term}
+                              type="button"
+                              onClick={() => {
+                                setBrowseFilter({ q: term, loc: '', mode: '', type: '' });
+                                go('jobs');
+                              }}
+                            >
+                              {term} jobs
+                            </button>
+                          ))}
+                        </div>
+                        <div>
+                          <h5>Jobs in demand</h5>
+                          {[
+                            ['Fresher jobs', { q: 'Fresher' }],
+                            ['Remote jobs', { mode: 'Remote' }],
+                            ['Hybrid roles', { mode: 'Hybrid' }],
+                            ['Full-time roles', { type: 'Full-time' }],
+                            ['Internships', { type: 'Internship' }],
+                          ].map(([lbl, patch]) => (
+                            <button
+                              key={lbl}
+                              type="button"
+                              onClick={() => {
+                                setBrowseFilter({ q: '', loc: '', mode: '', type: '', ...patch });
+                                go('jobs');
+                              }}
+                            >
+                              {lbl}
+                            </button>
+                          ))}
+                        </div>
+                        <div>
+                          <h5>Jobs by location</h5>
+                          {['Hyderabad', 'Bengaluru', 'Chennai', 'Mumbai', 'Pune'].map((city) => (
+                            <button
+                              key={city}
+                              type="button"
+                              onClick={() => {
+                                setBrowseFilter({ q: '', loc: city, mode: '', type: '' });
+                                go('jobs');
+                              }}
+                            >
+                              Jobs in {city}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : p === 'companies-directory' ? (
+                    <div className="nav-dd-wrap" key={p}>
+                      <button className={page === p ? 'active' : ''} onClick={() => go(p)}>
+                        {n}
+                      </button>
+                      <div className="nav-mega-menu two-col" role="menu" aria-label="Companies menu">
+                        <div>
+                          <h5>Explore companies</h5>
+                          <button type="button" onClick={() => go('companies-directory')}>
+                            All hiring companies
+                          </button>
+                          <button type="button" onClick={() => go('companies-directory')}>
+                            KYC verified employers
+                          </button>
+                          <button type="button" onClick={() => go('jobs')}>
+                            Explore open positions
+                          </button>
+                        </div>
+                        <div>
+                          <h5>For employers</h5>
+                          <button type="button" onClick={() => go('register')}>
+                            Register hiring company
+                          </button>
+                          <button type="button" onClick={() => go('services')}>
+                            Employer ATS &amp; screening
+                          </button>
+                          <button type="button" onClick={() => go('login')}>
+                            Recruiter login
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <button key={p} className={page === p ? 'active' : ''} onClick={() => go(p)}>
+                      {n}
+                    </button>
+                  )
+                )}
+            </nav>
+          ) : (
+            <nav className="head-nav signed-in" aria-label="Workspace navigation">
+              {(user.role === 'candidate'
+                ? [
+                    ['home', 'Home'],
+                    ['jobs', 'Jobs'],
+                    ['applied', 'Applies'],
+                    ['profile', 'Profile'],
+                  ]
+                : primaryNav.slice(0, 4)
+              ).map(([p, n]) => (
                 <button key={p} className={page === p ? 'active' : ''} onClick={() => go(p)}>
                   {n}
                 </button>
@@ -3981,7 +4361,7 @@ function App() {
             </nav>
           )}
 
-          {user?.role === 'candidate' ? (
+          {user?.role === 'candidate' || (!user && !['home', 'login', 'register'].includes(page)) ? (
             <form
               className="nav-search-pill"
               onSubmit={(e) => {
@@ -4003,7 +4383,7 @@ function App() {
           ) : null}
 
           <div className="headright">
-            {user?.role === 'candidate' && (
+            {user?.role === 'candidate' && page !== 'home' && (
               <button
                 type="button"
                 className="nav-bell-btn nav-search-toggle"
@@ -4026,6 +4406,31 @@ function App() {
                     <span className="rolebadge">{label(user.role)}</span>
                   </div>
                 </div>
+                {user.role === 'candidate' && (
+                  <button
+                    type="button"
+                    className="mob-header-avatar"
+                    onClick={() => go('profile')}
+                    aria-label={`My profile ${candPercent}% complete`}
+                  >
+                    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                      <circle cx="17" cy="17" r="13.5" fill="none" stroke="#E7E7F1" strokeWidth="2.5" />
+                      <circle
+                        cx="17"
+                        cy="17"
+                        r="13.5"
+                        fill="none"
+                        stroke={candPercent >= 80 ? '#179B4C' : '#F05537'}
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeDasharray={84.82}
+                        strokeDashoffset={84.82 - (84.82 * candPercent) / 100}
+                        transform="rotate(-90 17 17)"
+                      />
+                    </svg>
+                    <span>{(cp.name || user.name || 'U')[0].toUpperCase()}</span>
+                  </button>
+                )}
                 <Action
                   kind="secondary signout-btn"
                   run={async () => {
@@ -4043,7 +4448,11 @@ function App() {
                   Login
                 </button>
                 <button className="dark-cta nav-register-btn" onClick={() => go('register')}>
-                  Register <Icons.ArrowRight size={14} />
+                  Register
+                </button>
+                <span className="nav-emp-sep hide-mobile" />
+                <button type="button" className="nav-emp-link hide-mobile" onClick={() => go('register')}>
+                  For employers
                 </button>
               </>
             )}
@@ -4079,6 +4488,89 @@ function App() {
       <div className={'layout ' + (!user ? 'public' : '')}>
         <div className={'drawer-backdrop ' + (menu ? 'shown' : '')} onClick={() => M(false)} />
         <aside className={'app-aside ' + (menu ? 'shown' : '')}>
+          <div className="app-aside-head">
+            <button
+              className="brand"
+              style={{ fontSize: 18, padding: 0 }}
+              onClick={() => {
+                go('home');
+                M(false);
+              }}
+            >
+              <BrandLogo size={28} />
+              <span>
+                jobsandraa<span className="dot">.</span>
+              </span>
+            </button>
+            <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} onClick={() => M(false)} aria-label="Close menu">
+              <Icons.X size={16} />
+            </button>
+          </div>
+          {!user && (
+            <div className="app-aside-auth">
+              <button
+                type="button"
+                className="nav-login-btn"
+                onClick={() => {
+                  go('login');
+                  M(false);
+                }}
+              >
+                Login
+              </button>
+              <button
+                type="button"
+                className="nav-register-btn"
+                onClick={() => {
+                  go('register');
+                  M(false);
+                }}
+              >
+                Register
+              </button>
+            </div>
+          )}
+          {user?.role === 'candidate' && (
+            <div className="naukri-aside-profile">
+              <div className="naukri-avatar-ring">
+                <svg width="68" height="68" viewBox="0 0 68 68" aria-label={`Profile ${candPercent}% complete`}>
+                  <circle cx="34" cy="34" r="30" fill="none" stroke="#E7E7F1" strokeWidth="4" />
+                  <circle
+                    cx="34"
+                    cy="34"
+                    r="30"
+                    fill="none"
+                    stroke={candPercent >= 80 ? '#179B4C' : '#F05537'}
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeDasharray={188.5}
+                    strokeDashoffset={188.5 - (188.5 * candPercent) / 100}
+                    transform="rotate(-90 34 34)"
+                  />
+                </svg>
+                <div className="naukri-avatar-inner">
+                  {cp.profile_image_id ? (
+                    <img src={'/api/documents/' + cp.profile_image_id + '/download?preview=true'} alt={cp.name || user.name} />
+                  ) : (
+                    (cp.name || user.name || 'C')[0].toUpperCase()
+                  )}
+                </div>
+                <span className="naukri-pct-pill">{candPercent}%</span>
+              </div>
+              <strong className="naukri-aside-name">{cp.name || user.name}</strong>
+              <span className="naukri-aside-sub">{cp.headline || cp.location || 'Complete your resume headline'}</span>
+              <button
+                type="button"
+                className="primary naukri-aside-btn"
+                onClick={() => {
+                  go('profile');
+                  M(false);
+                }}
+              >
+                {candPercent === 100 ? 'View profile' : 'Complete profile'}
+              </button>
+            </div>
+          )}
           <div className="navtitle">{user ? 'Workspace' : 'Explore'}</div>
           {primaryNav.map(([p, n]) => {
             const NavIcon = navIcons[p] || Icons.Briefcase;
@@ -4115,6 +4607,19 @@ function App() {
                   </button>
                 );
               })}
+              <div className="mob-aside-signout">
+                <Action
+                  kind="secondary"
+                  run={async () => {
+                    await api('/auth/logout', 'POST');
+                    U(null);
+                    M(false);
+                    go('home');
+                  }}
+                >
+                  <Icons.LogOut size={15} /> Sign out
+                </Action>
+              </div>
             </>
           )}
         </aside>
@@ -4122,12 +4627,12 @@ function App() {
         <main key={user?.id || 'guest'}>{content}</main>
       </div>
 
-      <footer className="site-footer-band">
+      <footer className={'site-footer-band ' + (user ? 'has-bottom-nav' : '')}>
         <div className={'site-footer-wrap ' + (!user ? 'public' : '')}>
           <div className="site-footer">
             <div>
               <button className="brand" onClick={() => go('home')} style={{ marginBottom: 10, width: 'auto' }}>
-                <BrandLogo size={30} dark />
+                <BrandLogo size={30} />
                 <span>
                   jobsandraa<span className="dot">.</span>
                 </span>
@@ -4136,8 +4641,13 @@ function App() {
                 Connecting ambitious talent with KYC-verified companies across India and remote teams.
               </p>
             </div>
-            <div>
-              <h4>{user ? 'Workspace' : 'Explore'}</h4>
+            <div className={'footer-col ' + (footerOpen === 'explore' ? 'open' : '')}>
+              <h4>
+                <button type="button" className="footer-acc-btn" onClick={() => setFooterOpen(footerOpen === 'explore' ? '' : 'explore')}>
+                  <span>{user ? 'Workspace' : 'Explore'}</span>
+                  <span className="footer-acc-plus">{footerOpen === 'explore' ? '−' : '+'}</span>
+                </button>
+              </h4>
               <div className="site-footer-links">
                 {user ? (
                   (links[user.role] || []).slice(0, 4).map(([p, n]) => (
@@ -4155,17 +4665,26 @@ function App() {
                 )}
               </div>
             </div>
-            <div>
-              <h4>Company</h4>
+            <div className={'footer-col ' + (footerOpen === 'company' ? 'open' : '')}>
+              <h4>
+                <button type="button" className="footer-acc-btn" onClick={() => setFooterOpen(footerOpen === 'company' ? '' : 'company')}>
+                  <span>Company</span>
+                  <span className="footer-acc-plus">{footerOpen === 'company' ? '−' : '+'}</span>
+                </button>
+              </h4>
               <div className="site-footer-links">
-                <button onClick={() => go('about')}>About us</button>
                 <button onClick={() => go('contact')}>Contact us</button>
                 <button onClick={() => go('complaint')}>Submit a complaint</button>
                 {user && <button onClick={() => go('support')}>Help & support</button>}
               </div>
             </div>
-            <div>
-              <h4>{user ? 'Account' : 'Get started'}</h4>
+            <div className={'footer-col ' + (footerOpen === 'account' ? 'open' : '')}>
+              <h4>
+                <button type="button" className="footer-acc-btn" onClick={() => setFooterOpen(footerOpen === 'account' ? '' : 'account')}>
+                  <span>{user ? 'Account' : 'Get started'}</span>
+                  <span className="footer-acc-plus">{footerOpen === 'account' ? '−' : '+'}</span>
+                </button>
+              </h4>
               <div className="site-footer-links">
                 {user ? (
                   <>
@@ -4193,6 +4712,25 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {user && (
+        <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
+          {(user.role === 'candidate'
+            ? [
+                ['home', 'Home', Icons.Home || Icons.Sparkles],
+                ['jobs', 'Jobs', Icons.Briefcase],
+                ['applied', 'Applies', Icons.Send],
+                ['profile', 'Profile', Icons.User],
+              ]
+            : primaryNav.slice(0, 4).map(([p, n]) => [p, n.split(' ')[0], navIcons[p] || Icons.Briefcase])
+          ).map(([p, n, TabIcon]) => (
+            <button key={p} type="button" className={page === p ? 'active' : ''} onClick={() => go(p)}>
+              <TabIcon size={19} />
+              <span>{n}</span>
+            </button>
+          ))}
+        </nav>
+      )}
 
       {notice && (
         <div role="status" className={'toast ' + (notice.error ? 'bad' : '')}>

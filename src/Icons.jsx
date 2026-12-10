@@ -25,6 +25,12 @@ export const Icon = ({ children, size = 18, className = '', filled = false }) =>
 );
 
 export const Icons = {
+  Home: (p) => (
+    <Icon {...p}>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+    </Icon>
+  ),
   Briefcase: (p) => (
     <Icon {...p}>
       <rect x="2" y="7" width="20" height="14" rx="2" />
@@ -279,6 +285,12 @@ export const Icons = {
       <polyline points="12 5 19 12 12 19" />
     </Icon>
   ),
+  ArrowUpRight: (p) => (
+    <Icon {...p}>
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </Icon>
+  ),
   Lock: (p) => (
     <Icon {...p}>
       <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -343,9 +355,7 @@ export function GlassCluster({ className = '' }) {
 
 export function BrandLogo({ size = 34, dark = false, className = '' }) {
   const uid = useId().replace(/:/g, '');
-  const ringGrad = `jb-rg-${uid}`;
-  const fg = dark ? '#FFFFFF' : '#0F172A';
-  const accent = dark ? '#38BDF8' : '#1D4ED8';
+  const bgGrad = `jb-bg-${uid}`;
 
   return (
     <svg
@@ -357,138 +367,125 @@ export function BrandLogo({ size = 34, dark = false, className = '' }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={ringGrad} x1="4" y1="4" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor={dark ? '#22D3EE' : '#1D4ED8'} />
-          <stop offset="100%" stopColor={dark ? '#38BDF8' : '#06B6D4'} />
+        <linearGradient id={bgGrad} x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#275DF5" />
+          <stop offset="100%" stopColor="#4A7CFF" />
         </linearGradient>
       </defs>
 
-      {/* Magnifying glass lens */}
-      <circle
-        cx="15.5"
-        cy="15.5"
-        r="11.4"
-        fill={dark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(6, 182, 212, 0.10)'}
-        stroke={`url(#${ringGrad})`}
-        strokeWidth="2.8"
-      />
+      {/* Signature Naukri-blue rounded circle emblem */}
+      <rect width="36" height="36" rx="18" fill={`url(#${bgGrad})`} />
 
-      {/* Magnifying glass handle */}
+      {/* Crisp white search ring & handle */}
+      <circle cx="15.8" cy="15.8" r="8.2" stroke="#FFFFFF" strokeWidth="2.4" fill="rgba(255,255,255,0.12)" />
+      <path d="M22 22L27.5 27.5" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
+
+      {/* Crisp white briefcase silhouette inside lens */}
       <path
-        d="M24 24L31.4 31.4"
-        stroke={fg}
-        strokeWidth="4.2"
+        d="M13.5 13.7V12.6C13.5 12.05 13.95 11.6 14.5 11.6H17.1C17.65 11.6 18.1 12.05 18.1 12.6V13.7"
+        stroke="#FFFFFF"
+        strokeWidth="1.6"
         strokeLinecap="round"
       />
+      <rect x="11.8" y="13.6" width="8" height="5.4" rx="1.6" fill="#FFFFFF" />
+      <rect x="14.5" y="15.7" width="2.6" height="1.2" rx="0.6" fill="#275DF5" />
 
-      {/* Briefcase handle & body centered inside the search lens */}
-      <path
-        d="M12.7 13.6V12.1C12.7 11.4 13.3 10.8 14 10.8H17C17.7 10.8 18.3 11.4 18.3 12.1V13.6"
-        stroke={fg}
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
-      <rect x="9.5" y="13.5" width="12" height="8.2" rx="2.2" fill={fg} />
-      <rect x="13.5" y="16.6" width="4" height="1.7" rx="0.85" fill={accent} />
+      {/* Naukri coral-orange highlight dot */}
+      <circle cx="27.2" cy="8.8" r="3.4" fill="#F05537" stroke={dark ? '#121224' : '#FFFFFF'} strokeWidth="1.5" />
     </svg>
   );
 }
 
 export function HeroPortalVisual({ className = '' }) {
   const uid = useId().replace(/:/g, '');
-  const cardBg = `hpv-card-${uid}`;
-  const ringGrad = `hpv-ring-${uid}`;
+  const blueGrad = `hpv-blue-${uid}`;
 
   return (
     <svg
       className={className}
       width="380"
-      height="252"
-      viewBox="0 0 380 252"
+      height="248"
+      viewBox="0 0 380 248"
       fill="none"
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={cardBg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#16223B" />
-          <stop offset="100%" stopColor="#0F172A" />
-        </linearGradient>
-        <linearGradient id={ringGrad} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#22D3EE" />
+        <linearGradient id={blueGrad} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#275DF5" />
+          <stop offset="100%" stopColor="#4A7CFF" />
         </linearGradient>
         <filter id={`hpv-sh-${uid}`} x="-12%" y="-12%" width="128%" height="132%">
-          <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#020617" floodOpacity="0.48" />
+          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#1E0A3A" floodOpacity="0.08" />
         </filter>
       </defs>
 
-      {/* Back left frosted architecture panel */}
+      {/* Soft sky-blue side milestone card */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="10" y="18" width="144" height="176" rx="14" fill={`url(#${cardBg})`} stroke="rgba(148,163,184,0.24)" />
-        <rect x="24" y="34" width="46" height="18" rx="6" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.35)" />
-        <circle cx="35" cy="43" r="3.5" fill="#22D3EE" />
-        <rect x="44" y="40" width="18" height="6" rx="3" fill="#7DD3FC" />
+        <rect x="12" y="24" width="142" height="172" rx="16" fill="#FFFFFF" stroke="#E7E7F1" />
+        <rect x="24" y="38" width="66" height="18" rx="9" fill="#EEF3FF" />
+        <circle cx="34" cy="47" r="3.5" fill="#275DF5" />
+        <rect x="42" y="44" width="38" height="6" rx="3" fill="#275DF5" opacity="0.8" />
 
-        <line x1="32" y1="68" x2="32" y2="164" stroke="rgba(148,163,184,0.22)" strokeWidth="1.5" strokeDasharray="3 3" />
-        {[82, 114, 146].map((y, idx) => (
+        <line x1="34" y1="74" x2="34" y2="168" stroke="#E7E7F1" strokeWidth="1.5" strokeDasharray="3 3" />
+        {[86, 118, 150].map((y, idx) => (
           <g key={y}>
-            <circle cx="32" cy={y} r="4.5" fill={idx === 0 ? '#22D3EE' : '#334155'} stroke="#0F172A" strokeWidth="1.5" />
-            <rect x="46" y={y - 6} width={idx === 1 ? 82 : 68} height="7" rx="3.5" fill="rgba(226,232,240,0.75)" />
-            <rect x="46" y={y + 5} width="46" height="5" rx="2.5" fill="rgba(148,163,184,0.35)" />
+            <circle cx="34" cy={y} r="4.5" fill={idx === 0 ? '#179B4C' : idx === 1 ? '#275DF5' : '#F05537'} />
+            <rect x="48" y={y - 6} width={idx === 1 ? 82 : 68} height="7" rx="3.5" fill="#121224" opacity="0.78" />
+            <rect x="48" y={y + 5} width="48" height="5" rx="2.5" fill="#717B9E" opacity="0.45" />
           </g>
         ))}
       </g>
 
-      {/* Main elevated white editorial showcase frame */}
+      {/* Main elevated white Naukri match card */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="112" y="38" width="256" height="196" rx="16" fill="#FFFFFF" />
-        <rect x="112" y="38" width="256" height="30" rx="16" fill="#F8FAFC" />
-        <rect x="112" y="56" width="256" height="12" fill="#F8FAFC" />
-        <line x1="112" y1="68" x2="368" y2="68" stroke="#E2E8F0" />
+        <rect x="114" y="36" width="252" height="192" rx="18" fill="#FFFFFF" stroke="#E7E7F1" />
+        <rect x="114" y="36" width="252" height="28" rx="18" fill="#F8F9FA" />
+        <rect x="114" y="52" width="252" height="12" fill="#F8F9FA" />
+        <line x1="114" y1="64" x2="366" y2="64" stroke="#E7E7F1" />
 
-        <circle cx="129" cy="53" r="4" fill="#CBD5E1" />
-        <circle cx="141" cy="53" r="4" fill="#CBD5E1" />
-        <circle cx="153" cy="53" r="4" fill="#CBD5E1" />
-        <rect x="196" y="48" width="96" height="10" rx="5" fill="#E2E8F0" />
+        <circle cx="130" cy="50" r="3.5" fill="#D3D6E4" />
+        <circle cx="141" cy="50" r="3.5" fill="#D3D6E4" />
+        <circle cx="152" cy="50" r="3.5" fill="#D3D6E4" />
+        <rect x="196" y="45" width="94" height="9" rx="4.5" fill="#E7E7F1" />
 
-        {/* Left inside window: crisp circular readiness gauge */}
-        <rect x="128" y="84" width="108" height="132" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
-        <circle cx="182" cy="134" r="30" stroke="#E2E8F0" strokeWidth="7" />
+        {/* Profile strength ring */}
+        <rect x="130" y="78" width="106" height="132" rx="14" fill="#F8F9FA" stroke="#E7E7F1" />
+        <circle cx="183" cy="128" r="29" stroke="#E7E7F1" strokeWidth="7" />
         <circle
-          cx="182"
-          cy="134"
-          r="30"
-          stroke={`url(#${ringGrad})`}
+          cx="183"
+          cy="128"
+          r="29"
+          stroke={`url(#${blueGrad})`}
           strokeWidth="7"
           strokeLinecap="round"
-          strokeDasharray="188.5"
-          strokeDashoffset="32"
-          transform="rotate(-90 182 134)"
+          strokeDasharray="182"
+          strokeDashoffset="28"
+          transform="rotate(-90 183 128)"
         />
-        <text x="182" y="139" textAnchor="middle" fill="#0F172A" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800">
+        <text x="183" y="133" textAnchor="middle" fill="#121224" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800">
           94%
         </text>
-        <rect x="148" y="178" width="68" height="7" rx="3.5" fill="#0F172A" opacity="0.82" />
-        <rect x="158" y="191" width="48" height="6" rx="3" fill="#94A3B8" opacity="0.65" />
+        <rect x="150" y="172" width="66" height="7" rx="3.5" fill="#121224" opacity="0.82" />
+        <rect x="160" y="185" width="46" height="6" rx="3" fill="#717B9E" opacity="0.5" />
 
-        {/* Right inside window: clean architectural bars & verified tag */}
-        <rect x="248" y="84" width="104" height="58" rx="12" fill="#ECFEFF" stroke="#BAE6FD" />
-        <rect x="260" y="96" width="54" height="7" rx="3.5" fill="#0E7490" />
-        <rect x="260" y="109" width="76" height="6" rx="3" fill="#0891B2" opacity="0.45" />
-        <rect x="260" y="121" width="42" height="10" rx="5" fill="#0F172A" />
+        {/* Naukri blue match box & coral alert box */}
+        <rect x="248" y="78" width="104" height="60" rx="12" fill="#EEF3FF" stroke="#C7D7FE" />
+        <rect x="260" y="90" width="54" height="7" rx="3.5" fill="#275DF5" />
+        <rect x="260" y="103" width="76" height="6" rx="3" fill="#474D6A" opacity="0.45" />
+        <rect x="260" y="116" width="44" height="11" rx="5.5" fill="#275DF5" />
 
-        <rect x="248" y="152" width="104" height="64" rx="12" fill="#FEF3C7" stroke="#FDE68A" />
-        <circle cx="268" cy="174" r="10" fill="#F59E0B" />
-        <path d="m264 174 3 3 5-6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="285" y="168" width="52" height="7" rx="3.5" fill="#92400E" />
-        <rect x="260" y="193" width="78" height="6" rx="3" fill="#B45309" opacity="0.45" />
+        <rect x="248" y="148" width="104" height="62" rx="12" fill="#FFF1EE" stroke="#FAD0C6" />
+        <circle cx="268" cy="170" r="10" fill="#F05537" />
+        <path d="m264 170 3 3 5-6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="285" y="164" width="52" height="7" rx="3.5" fill="#121224" opacity="0.8" />
+        <rect x="260" y="189" width="76" height="6" rx="3" fill="#F05537" opacity="0.45" />
       </g>
 
-      {/* Top right subtle verification badge */}
+      {/* Top verified pill */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="226" y="14" width="134" height="32" rx="10" fill="#1E293B" stroke="rgba(56,189,248,0.45)" />
-        <circle cx="242" cy="30" r="5" fill="#22C55E" />
-        <rect x="253" y="26.5" width="92" height="7" rx="3.5" fill="#E2E8F0" />
+        <rect x="226" y="12" width="136" height="30" rx="15" fill="#FFFFFF" stroke="#E7E7F1" />
+        <circle cx="242" cy="27" r="4.5" fill="#179B4C" />
+        <rect x="253" y="23.5" width="90" height="7" rx="3.5" fill="#121224" opacity="0.78" />
       </g>
     </svg>
   );

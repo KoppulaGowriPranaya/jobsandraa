@@ -744,14 +744,32 @@ export default function CandidateProfile({ initial, api, docs, refreshDocs, toas
     <div className="cp-layout">
       <section className="panel cp-hero">
         <div className="cp-hero-left">
-          <div className="cp-hero-avatar">
-            {p.profile_image_id ? (
-              <img src={'/api/documents/' + p.profile_image_id + '/download?preview=true'} alt={p.name || 'Profile'} />
-            ) : (
-              (p.name || 'C')[0].toUpperCase()
-            )}
+          <div className="cp-avatar-wrap">
+            <svg className="cp-mob-ring" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="36" fill="none" stroke="#E7E7F1" strokeWidth="4.5" />
+              <circle
+                cx="40"
+                cy="40"
+                r="36"
+                fill="none"
+                stroke={percent >= 80 ? '#179B4C' : '#F05537'}
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeDasharray={226.19}
+                strokeDashoffset={226.19 - (226.19 * percent) / 100}
+                transform="rotate(-90 40 40)"
+              />
+            </svg>
+            <div className="cp-hero-avatar">
+              {p.profile_image_id ? (
+                <img src={'/api/documents/' + p.profile_image_id + '/download?preview=true'} alt={p.name || 'Profile'} />
+              ) : (
+                (p.name || 'C')[0].toUpperCase()
+              )}
+            </div>
+            <span className={'cp-mob-pct ' + (percent >= 80 ? 'high' : '')}>{percent}%</span>
           </div>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h2>{p.name || 'Your profile'}</h2>
             <p>
               {p.headline || 'Add a resume headline'} · {p.location || 'Add city'}
@@ -768,13 +786,13 @@ export default function CandidateProfile({ initial, api, docs, refreshDocs, toas
         </div>
         <div className="ring-box">
           <svg className="ring-svg" width="64" height="64" viewBox="0 0 64 64" aria-label={`Profile ${percent}% complete`}>
-            <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148, 163, 184, 0.25)" strokeWidth="6" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#E7E7F1" strokeWidth="6" />
             <circle
               cx="32"
               cy="32"
               r="26"
               fill="none"
-              stroke={percent >= 80 ? '#34d399' : '#22d3ee'}
+              stroke={percent >= 80 ? '#179B4C' : '#275DF5'}
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray={163.36}
