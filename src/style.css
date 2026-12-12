@@ -239,7 +239,7 @@ header {
 }
 
 .site-footer-band .brand {
-  color: #ffffff;
+  color: #5b21b6;
 }
 
 .site-footer-band .brandmark {
@@ -267,7 +267,7 @@ header {
 }
 
 .site-footer-band .dot {
-  color: #ddd6fe;
+  color: #9333ea;
 }
 
 .head-nav {
@@ -4882,17 +4882,17 @@ textarea {
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.24);
 }
 
-/* Purple Footer Preview */
+/* Footer */
 .site-footer-band {
   margin-top: 0;
-  border-top: 1px solid #7c3aed;
-  background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 55%, #6d28d9 100%);
+  border-top: 1px solid #ddd6fe;
+  background: linear-gradient(90deg, #faf9ff 0%, #f3efff 100%);
   padding: 0;
   display: block;
 }
 
 .site-footer-band .muted {
-  color: #ddd6fe;
+  color: var(--ink-muted);
 }
 
 .site-footer-wrap {
@@ -4925,13 +4925,13 @@ textarea {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #ffffff;
+  color: var(--ink-strong);
   padding-top: 8px;
   margin: 0 0 14px;
 }
 
 .site-footer-band .footer-acc-btn {
-  color: #ffffff;
+  color: var(--ink-strong);
 }
 
 .site-footer-links {
@@ -4944,25 +4944,25 @@ textarea {
 .site-footer-band .site-footer-links button {
   background: none;
   padding: 0;
-  color: #f5f3ff;
+  color: var(--ink-body);
   font-weight: 500;
   font-size: 13.5px;
 }
 
 .site-footer-band .site-footer-links button:hover {
-  color: #ffffff;
+  color: var(--brand);
   text-decoration: underline;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-top: 1px solid #ddd6fe;
   margin-top: 24px;
   padding-top: 16px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  color: #ddd6fe;
+  color: var(--ink-muted);
   font-size: 12.5px;
 }
 
@@ -6266,7 +6266,7 @@ textarea {
   }
 
   .footer-col {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid #ddd6fe;
     padding: 12px 0;
   }
 
@@ -6281,14 +6281,14 @@ textarea {
     font-weight: 700;
     text-transform: none;
     letter-spacing: 0;
-    color: #ffffff;
+    color: var(--ink-strong);
   }
 
   .footer-acc-plus {
     display: inline-block;
     font-size: 18px;
     font-weight: 500;
-    color: #ddd6fe;
+    color: #9333ea;
   }
 
   .footer-col .site-footer-links {
