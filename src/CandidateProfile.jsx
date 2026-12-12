@@ -752,7 +752,7 @@ export default function CandidateProfile({ initial, api, docs, refreshDocs, toas
                 cy="40"
                 r="36"
                 fill="none"
-                stroke={percent >= 80 ? '#179B4C' : '#F05537'}
+                stroke={percent >= 80 ? '#16A34A' : '#7C3AED'}
                 strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeDasharray={226.19}
@@ -786,13 +786,13 @@ export default function CandidateProfile({ initial, api, docs, refreshDocs, toas
         </div>
         <div className="ring-box">
           <svg className="ring-svg" width="64" height="64" viewBox="0 0 64 64" aria-label={`Profile ${percent}% complete`}>
-            <circle cx="32" cy="32" r="26" fill="none" stroke="#E7E7F1" strokeWidth="6" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#E7E3F3" strokeWidth="6" />
             <circle
               cx="32"
               cy="32"
               r="26"
               fill="none"
-              stroke={percent >= 80 ? '#179B4C' : '#275DF5'}
+              stroke={percent >= 80 ? '#16A34A' : '#6D28D9'}
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray={163.36}

@@ -279,7 +279,7 @@ export function Billing({ api, user, toast, go }) {
             toast('Checkout closed. Check Transactions for final payment status.');
           },
         },
-        theme: { color: '#1d4ed8' },
+        theme: { color: '#6d28d9' },
       });
       r.on('payment.failed', (response) => {
         report('checkout_failed', String(response.error?.description || 'Checkout failed').slice(0, 500), false);

@@ -309,39 +309,39 @@ export function GlassCluster({ className = '' }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="gc-cyan" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e0f7fa" />
-          <stop offset="100%" stopColor="#bae6fd" />
+        <linearGradient id="gc-lilac" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#f5f3ff" />
+          <stop offset="100%" stopColor="#ddd6fe" />
         </linearGradient>
         <linearGradient id="gc-warm" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fef3c7" />
-          <stop offset="100%" stopColor="#fde68a" />
+          <stop offset="0%" stopColor="#fae8ff" />
+          <stop offset="100%" stopColor="#f5d0fe" />
         </linearGradient>
         <linearGradient id="gc-violet" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#ede9fe" />
-          <stop offset="100%" stopColor="#c7d2fe" />
+          <stop offset="100%" stopColor="#c4b5fd" />
         </linearGradient>
         <filter id="gc-shadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#0f172a" floodOpacity="0.1" />
+          <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#1e1b4b" floodOpacity="0.1" />
         </filter>
       </defs>
 
       <g transform="translate(14 18) rotate(-10 34 34)" filter="url(#gc-shadow)">
-        <rect width="68" height="68" rx="18" fill="url(#gc-cyan)" stroke="#ffffff" strokeWidth="2" />
-        <circle cx="34" cy="34" r="15" stroke="#0284c7" strokeWidth="2.5" opacity="0.7" />
-        <path d="M19 34h30M34 19a21 21 0 0 1 0 30M34 19a21 21 0 0 0 0 30" stroke="#0284c7" strokeWidth="2" opacity="0.7" />
+        <rect width="68" height="68" rx="18" fill="url(#gc-lilac)" stroke="#ffffff" strokeWidth="2" />
+        <circle cx="34" cy="34" r="15" stroke="#6d28d9" strokeWidth="2.5" opacity="0.72" />
+        <path d="M19 34h30M34 19a21 21 0 0 1 0 30M34 19a21 21 0 0 0 0 30" stroke="#6d28d9" strokeWidth="2" opacity="0.72" />
       </g>
 
       <g transform="translate(86 8) rotate(12 32 32)" filter="url(#gc-shadow)">
         <rect width="64" height="64" rx="17" fill="url(#gc-warm)" stroke="#ffffff" strokeWidth="2" />
-        <rect x="16" y="21" width="32" height="22" rx="4" stroke="#b45309" strokeWidth="2.4" opacity="0.72" />
-        <path d="m17 23 15 11 15-11" stroke="#b45309" strokeWidth="2.4" strokeLinecap="round" opacity="0.72" />
+        <rect x="16" y="21" width="32" height="22" rx="4" stroke="#9333ea" strokeWidth="2.4" opacity="0.75" />
+        <path d="m17 23 15 11 15-11" stroke="#9333ea" strokeWidth="2.4" strokeLinecap="round" opacity="0.75" />
       </g>
 
       <g transform="translate(64 62) rotate(-7 28 28)" filter="url(#gc-shadow)">
         <rect width="58" height="58" rx="16" fill="url(#gc-violet)" stroke="#ffffff" strokeWidth="2" />
-        <rect x="15" y="21" width="28" height="20" rx="4" stroke="#4338ca" strokeWidth="2.4" opacity="0.75" />
-        <path d="M24 21v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#4338ca" strokeWidth="2.4" opacity="0.75" />
+        <rect x="15" y="21" width="28" height="20" rx="4" stroke="#5b21b6" strokeWidth="2.4" opacity="0.8" />
+        <path d="M24 21v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#5b21b6" strokeWidth="2.4" opacity="0.8" />
       </g>
     </svg>
   );
@@ -362,37 +362,31 @@ export function BrandLogo({ size = 34, dark = false, className = '' }) {
     >
       <defs>
         <linearGradient id={bgGrad} x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#275DF5" />
-          <stop offset="100%" stopColor="#4A7CFF" />
+          <stop offset="0%" stopColor="#7C3AED" />
+          <stop offset="100%" stopColor="#5B21B6" />
         </linearGradient>
       </defs>
 
-      {/* Signature Naukri-blue rounded circle emblem */}
-      <rect width="36" height="36" rx="18" fill={`url(#${bgGrad})`} />
+      {/* Rounded violet squircle badge */}
+      <rect width="36" height="36" rx="11" fill={`url(#${bgGrad})`} />
 
-      {/* Crisp white search ring & handle */}
-      <circle cx="15.8" cy="15.8" r="8.2" stroke="#FFFFFF" strokeWidth="2.4" fill="rgba(255,255,255,0.12)" />
-      <path d="M22 22L27.5 27.5" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
-
-      {/* Crisp white briefcase silhouette inside lens */}
+      {/* Compact Jobsandraa JA monogram */}
       <path
-        d="M13.5 13.7V12.6C13.5 12.05 13.95 11.6 14.5 11.6H17.1C17.65 11.6 18.1 12.05 18.1 12.6V13.7"
+        d="M7.5 11H16.5V20.5C16.5 24.1 14.3 26.5 10.8 26.5C8.6 26.5 7 25.5 6 23.8M18.5 26L23 11L29 26M20 21H27"
         stroke="#FFFFFF"
-        strokeWidth="1.6"
+        strokeWidth="2.6"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <rect x="11.8" y="13.6" width="8" height="5.4" rx="1.6" fill="#FFFFFF" />
-      <rect x="14.5" y="15.7" width="2.6" height="1.2" rx="0.6" fill="#275DF5" />
 
-      {/* Naukri coral-orange highlight dot */}
-      <circle cx="27.2" cy="8.8" r="3.4" fill="#F05537" stroke={dark ? '#121224' : '#FFFFFF'} strokeWidth="1.5" />
+      <circle cx="25.5" cy="8" r="1.5" fill={dark ? '#C4B5FD' : '#DDD6FE'} />
     </svg>
   );
 }
 
 export function HeroPortalVisual({ className = '' }) {
   const uid = useId().replace(/:/g, '');
-  const blueGrad = `hpv-blue-${uid}`;
+  const violetGrad = `hpv-violet-${uid}`;
 
   return (
     <svg
@@ -404,82 +398,82 @@ export function HeroPortalVisual({ className = '' }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={blueGrad} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#275DF5" />
-          <stop offset="100%" stopColor="#4A7CFF" />
+        <linearGradient id={violetGrad} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#7C3AED" />
+          <stop offset="100%" stopColor="#5B21B6" />
         </linearGradient>
         <filter id={`hpv-sh-${uid}`} x="-12%" y="-12%" width="128%" height="132%">
-          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#1E0A3A" floodOpacity="0.08" />
+          <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#1E1B4B" floodOpacity="0.08" />
         </filter>
       </defs>
 
-      {/* Soft sky-blue side milestone card */}
+      {/* Soft lavender milestone card */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="12" y="24" width="142" height="172" rx="16" fill="#FFFFFF" stroke="#E7E7F1" />
-        <rect x="24" y="38" width="66" height="18" rx="9" fill="#EEF3FF" />
-        <circle cx="34" cy="47" r="3.5" fill="#275DF5" />
-        <rect x="42" y="44" width="38" height="6" rx="3" fill="#275DF5" opacity="0.8" />
+        <rect x="12" y="24" width="142" height="172" rx="16" fill="#FFFFFF" stroke="#E7E3F3" />
+        <rect x="24" y="38" width="66" height="18" rx="9" fill="#F3EFFF" />
+        <circle cx="34" cy="47" r="3.5" fill="#6D28D9" />
+        <rect x="42" y="44" width="38" height="6" rx="3" fill="#6D28D9" opacity="0.82" />
 
-        <line x1="34" y1="74" x2="34" y2="168" stroke="#E7E7F1" strokeWidth="1.5" strokeDasharray="3 3" />
+        <line x1="34" y1="74" x2="34" y2="168" stroke="#E7E3F3" strokeWidth="1.5" strokeDasharray="3 3" />
         {[86, 118, 150].map((y, idx) => (
           <g key={y}>
-            <circle cx="34" cy={y} r="4.5" fill={idx === 0 ? '#179B4C' : idx === 1 ? '#275DF5' : '#F05537'} />
-            <rect x="48" y={y - 6} width={idx === 1 ? 82 : 68} height="7" rx="3.5" fill="#121224" opacity="0.78" />
-            <rect x="48" y={y + 5} width="48" height="5" rx="2.5" fill="#717B9E" opacity="0.45" />
+            <circle cx="34" cy={y} r="4.5" fill={idx === 0 ? '#16A34A' : idx === 1 ? '#6D28D9' : '#A855F7'} />
+            <rect x="48" y={y - 6} width={idx === 1 ? 82 : 68} height="7" rx="3.5" fill="#171226" opacity="0.78" />
+            <rect x="48" y={y + 5} width="48" height="5" rx="2.5" fill="#726A8F" opacity="0.45" />
           </g>
         ))}
       </g>
 
-      {/* Main elevated white Naukri match card */}
+      {/* Main elevated match card */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="114" y="36" width="252" height="192" rx="18" fill="#FFFFFF" stroke="#E7E7F1" />
-        <rect x="114" y="36" width="252" height="28" rx="18" fill="#F8F9FA" />
-        <rect x="114" y="52" width="252" height="12" fill="#F8F9FA" />
-        <line x1="114" y1="64" x2="366" y2="64" stroke="#E7E7F1" />
+        <rect x="114" y="36" width="252" height="192" rx="18" fill="#FFFFFF" stroke="#E7E3F3" />
+        <rect x="114" y="36" width="252" height="28" rx="18" fill="#F8F7FC" />
+        <rect x="114" y="52" width="252" height="12" fill="#F8F7FC" />
+        <line x1="114" y1="64" x2="366" y2="64" stroke="#E7E3F3" />
 
-        <circle cx="130" cy="50" r="3.5" fill="#D3D6E4" />
-        <circle cx="141" cy="50" r="3.5" fill="#D3D6E4" />
-        <circle cx="152" cy="50" r="3.5" fill="#D3D6E4" />
-        <rect x="196" y="45" width="94" height="9" rx="4.5" fill="#E7E7F1" />
+        <circle cx="130" cy="50" r="3.5" fill="#D3CDE6" />
+        <circle cx="141" cy="50" r="3.5" fill="#D3CDE6" />
+        <circle cx="152" cy="50" r="3.5" fill="#D3CDE6" />
+        <rect x="196" y="45" width="94" height="9" rx="4.5" fill="#E7E3F3" />
 
         {/* Profile strength ring */}
-        <rect x="130" y="78" width="106" height="132" rx="14" fill="#F8F9FA" stroke="#E7E7F1" />
-        <circle cx="183" cy="128" r="29" stroke="#E7E7F1" strokeWidth="7" />
+        <rect x="130" y="78" width="106" height="132" rx="14" fill="#F8F7FC" stroke="#E7E3F3" />
+        <circle cx="183" cy="128" r="29" stroke="#E7E3F3" strokeWidth="7" />
         <circle
           cx="183"
           cy="128"
           r="29"
-          stroke={`url(#${blueGrad})`}
+          stroke={`url(#${violetGrad})`}
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray="182"
           strokeDashoffset="28"
           transform="rotate(-90 183 128)"
         />
-        <text x="183" y="133" textAnchor="middle" fill="#121224" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800">
+        <text x="183" y="133" textAnchor="middle" fill="#171226" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800">
           94%
         </text>
-        <rect x="150" y="172" width="66" height="7" rx="3.5" fill="#121224" opacity="0.82" />
-        <rect x="160" y="185" width="46" height="6" rx="3" fill="#717B9E" opacity="0.5" />
+        <rect x="150" y="172" width="66" height="7" rx="3.5" fill="#171226" opacity="0.82" />
+        <rect x="160" y="185" width="46" height="6" rx="3" fill="#726A8F" opacity="0.5" />
 
-        {/* Naukri blue match box & coral alert box */}
-        <rect x="248" y="78" width="104" height="60" rx="12" fill="#EEF3FF" stroke="#C7D7FE" />
-        <rect x="260" y="90" width="54" height="7" rx="3.5" fill="#275DF5" />
-        <rect x="260" y="103" width="76" height="6" rx="3" fill="#474D6A" opacity="0.45" />
-        <rect x="260" y="116" width="44" height="11" rx="5.5" fill="#275DF5" />
+        {/* Violet match box & plum alert box */}
+        <rect x="248" y="78" width="104" height="60" rx="12" fill="#F3EFFF" stroke="#DDD6FE" />
+        <rect x="260" y="90" width="54" height="7" rx="3.5" fill="#6D28D9" />
+        <rect x="260" y="103" width="76" height="6" rx="3" fill="#4B4563" opacity="0.45" />
+        <rect x="260" y="116" width="44" height="11" rx="5.5" fill="#6D28D9" />
 
-        <rect x="248" y="148" width="104" height="62" rx="12" fill="#FFF1EE" stroke="#FAD0C6" />
-        <circle cx="268" cy="170" r="10" fill="#F05537" />
+        <rect x="248" y="148" width="104" height="62" rx="12" fill="#FAF5FF" stroke="#E9D5FF" />
+        <circle cx="268" cy="170" r="10" fill="#9333EA" />
         <path d="m264 170 3 3 5-6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="285" y="164" width="52" height="7" rx="3.5" fill="#121224" opacity="0.8" />
-        <rect x="260" y="189" width="76" height="6" rx="3" fill="#F05537" opacity="0.45" />
+        <rect x="285" y="164" width="52" height="7" rx="3.5" fill="#171226" opacity="0.8" />
+        <rect x="260" y="189" width="76" height="6" rx="3" fill="#9333EA" opacity="0.45" />
       </g>
 
       {/* Top verified pill */}
       <g filter={`url(#hpv-sh-${uid})`}>
-        <rect x="226" y="12" width="136" height="30" rx="15" fill="#FFFFFF" stroke="#E7E7F1" />
-        <circle cx="242" cy="27" r="4.5" fill="#179B4C" />
-        <rect x="253" y="23.5" width="90" height="7" rx="3.5" fill="#121224" opacity="0.78" />
+        <rect x="226" y="12" width="136" height="30" rx="15" fill="#FFFFFF" stroke="#E7E3F3" />
+        <circle cx="242" cy="27" r="4.5" fill="#16A34A" />
+        <rect x="253" y="23.5" width="90" height="7" rx="3.5" fill="#171226" opacity="0.78" />
       </g>
     </svg>
   );
