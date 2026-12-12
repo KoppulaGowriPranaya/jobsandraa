@@ -6305,8 +6305,38 @@ textarea {
    NAUKRI CLONE PUBLIC HOME, AUTH & SIGNED-IN WORKSPACE
    ========================================================= */
 .naukri-home-hero {
-  text-align: center;
+  text-align: left;
   padding: 30px 0 22px;
+}
+
+.naukri-home-hero-grid {
+  max-width: 1060px;
+  min-height: 220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  align-items: center;
+  gap: 18px;
+}
+
+.naukri-home-hero-copy {
+  min-width: 0;
+  text-align: left;
+}
+
+.naukri-home-hero-art {
+  height: 220px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.naukri-home-hero-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: right center;
+  mix-blend-mode: darken;
 }
 
 .layout.public:has(.naukri-home-hero) {
@@ -6345,6 +6375,10 @@ textarea {
   color: var(--brand);
 }
 
+.naukri-home-hero-copy h1 {
+  margin: 0 0 8px;
+}
+
 .naukri-home-hero > p {
   font-size: 16px;
   color: var(--ink-body);
@@ -6352,13 +6386,15 @@ textarea {
   max-width: 600px;
 }
 
-.naukri-home-category-label {
-  margin-top: 24px;
-  color: var(--ink-muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.naukri-home-hero-copy > p {
+  margin: 0;
+  max-width: 600px;
+}
+
+.naukri-home-hero .naukri-search-bar.full {
+  width: 100%;
+  max-width: 1060px;
+  margin: -12px auto 0;
 }
 
 .naukri-cat-chips {
@@ -6366,7 +6402,7 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 11px;
-  margin: 12px auto 6px;
+  margin: 16px auto 6px;
   max-width: 1060px;
 }
 
@@ -7138,6 +7174,24 @@ textarea {
     max-width: none;
   }
 
+  .naukri-home-hero-grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .naukri-home-hero-copy {
+    text-align: center;
+  }
+
+  .naukri-home-hero-copy > p {
+    margin: 0 auto;
+  }
+
+  .naukri-home-hero-art {
+    height: 170px;
+  }
+
   .naukri-home-kicker {
     margin-bottom: 10px;
     padding: 5px 10px;
@@ -7147,10 +7201,6 @@ textarea {
   .naukri-home-hero > p {
     font-size: 14px;
     margin-bottom: 16px;
-  }
-
-  .naukri-home-category-label {
-    margin-top: 18px;
   }
 
   .naukri-cat-chips {

@@ -4,6 +4,7 @@ import './style.css';
 import CandidateProfile, { ProfessionalDetails } from './CandidateProfile.jsx';
 import { Billing, AdminBilling, Transactions } from './Billing.jsx';
 import { Icons, GlassCluster, BrandLogo, HeroPortalVisual } from './Icons.jsx';
+import dreamJobHero from './assets/modern-job-search-workspace.png';
 
 const C = createContext();
 
@@ -1531,18 +1532,26 @@ function PublicHome() {
   return (
     <>
       <section className="naukri-home-hero">
-        <div className="naukri-home-kicker">
-          <Icons.ShieldCheck size={15} />
-          KYC-verified opportunities
+        <div className="naukri-home-hero-grid">
+          <div className="naukri-home-hero-copy">
+            <div className="naukri-home-kicker">
+              <Icons.ShieldCheck size={15} />
+              KYC-verified opportunities
+            </div>
+            <h1>
+              Find your <span>dream job</span> now
+            </h1>
+            <p>
+              {s.data?.length
+                ? `${s.data.length} verified ${s.data.length === 1 ? 'role' : 'roles'} across ${companies.length} hiring ${companies.length === 1 ? 'company' : 'companies'} for you to explore`
+                : 'Verified jobs from KYC-approved companies for you to explore'}
+              . Find opportunities that match your skills and career goals.
+            </p>
+          </div>
+          <div className="naukri-home-hero-art" aria-hidden="true">
+            <img src={dreamJobHero} alt="" />
+          </div>
         </div>
-        <h1>
-          Find your <span>dream job</span> now
-        </h1>
-        <p>
-          {s.data?.length
-            ? `${s.data.length} verified ${s.data.length === 1 ? 'role' : 'roles'} across ${companies.length} hiring ${companies.length === 1 ? 'company' : 'companies'} for you to explore`
-            : 'Verified jobs from KYC-approved companies for you to explore'}
-        </p>
 
         <form className="naukri-search-bar full" onSubmit={runSearch}>
           <div className="search-field">
@@ -1569,7 +1578,6 @@ function PublicHome() {
           </button>
         </form>
 
-        <div className="naukri-home-category-label">Explore popular categories</div>
         <div className="naukri-cat-chips" aria-label="Popular job categories">
           {categoryShortcuts.map((sc) => {
             const CatIcon = sc.icon;
